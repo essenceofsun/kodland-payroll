@@ -1,0 +1,206 @@
+[
+  {
+    "employee_id": "E01",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "2484.00",
+      "withholding_usd": "248.40",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "2235.60"
+    },
+    "manual": {
+      "gross_usd": "2484.00",
+      "withholding_usd": "248.40",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "2235.60"
+    },
+    "fields": []
+  },
+  {
+    "employee_id": "E02",
+    "match": false,
+    "who_is_right": "engine",
+    "reason": "Engine is right. FTE_MONTHLY pay is prorated: salary 2800 EUR x 12/22 working days, then converted at the October FX rate. The manual payroll uses a full month.",
+    "engine": {
+      "gross_usd": "1649.45",
+      "withholding_usd": "164.95",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "1484.51"
+    },
+    "manual": {
+      "gross_usd": "3024.00",
+      "withholding_usd": "302.40",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "2721.60"
+    },
+    "fields": [
+      "gross_usd",
+      "withholding_usd",
+      "net_usd"
+    ]
+  },
+  {
+    "employee_id": "E03",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "2123.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "30.00",
+      "net_usd": "2093.00"
+    },
+    "manual": {
+      "gross_usd": "2123.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "30.00",
+      "net_usd": "2093.00"
+    },
+    "fields": []
+  },
+  {
+    "employee_id": "E04",
+    "match": false,
+    "who_is_right": "engine",
+    "reason": "Engine is right. Duplicate import ST-1002 was submitted 2 times with the same employee, source, period, units, and unit. Copies after the first were not added. Paid units count this import once (120 hours). The manual gross matches the doubled import.",
+    "engine": {
+      "gross_usd": "2332.80",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "2327.80"
+    },
+    "manual": {
+      "gross_usd": "4665.60",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "4660.60"
+    },
+    "fields": [
+      "gross_usd",
+      "net_usd"
+    ]
+  },
+  {
+    "employee_id": "E05",
+    "match": false,
+    "who_is_right": "engine",
+    "reason": "Engine is right. Adjustments are part of gross (advance_deduction -200 USD). The platform fee is calculated on gross after adjustments.",
+    "engine": {
+      "gross_usd": "1060.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "21.20",
+      "net_usd": "1038.80"
+    },
+    "manual": {
+      "gross_usd": "1260.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "25.20",
+      "net_usd": "1234.80"
+    },
+    "fields": [
+      "gross_usd",
+      "fee_deducted_usd",
+      "net_usd"
+    ]
+  },
+  {
+    "employee_id": "E06",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "704.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "14.08",
+      "net_usd": "689.92"
+    },
+    "manual": {
+      "gross_usd": "704.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "14.08",
+      "net_usd": "689.92"
+    },
+    "fields": []
+  },
+  {
+    "employee_id": "E07",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "647.68",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "647.68"
+    },
+    "manual": {
+      "gross_usd": "647.68",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "647.68"
+    },
+    "fields": []
+  },
+  {
+    "employee_id": "E08",
+    "match": false,
+    "who_is_right": "engine",
+    "reason": "Engine is right. Period 2026-10-21 to 2026-10-31 is outside employment 2025-04-01 to 2026-10-20. These 6 hours were not paid. The row was not split. The manual payroll includes units outside employment.",
+    "engine": {
+      "gross_usd": "1468.80",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1463.80"
+    },
+    "manual": {
+      "gross_usd": "1598.40",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1593.40"
+    },
+    "fields": [
+      "gross_usd",
+      "net_usd"
+    ]
+  },
+  {
+    "employee_id": "E09",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "3500.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "3500.00"
+    },
+    "manual": {
+      "gross_usd": "3500.00",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "3500.00"
+    },
+    "fields": []
+  },
+  {
+    "employee_id": "E10",
+    "match": true,
+    "who_is_right": "both",
+    "reason": "Engine and the manual payroll agree.",
+    "engine": {
+      "gross_usd": "1101.60",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1096.60"
+    },
+    "manual": {
+      "gross_usd": "1101.60",
+      "withholding_usd": "0.00",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1096.60"
+    },
+    "fields": []
+  }
+]

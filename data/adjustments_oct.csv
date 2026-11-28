@@ -1,0 +1,4 @@
+employee_id,type,amount,currency,comment
+E01,bonus,20000,RSD,Q3 performance bonus
+E05,advance_deduction,-200,USD,Advance paid on 2026-10-05
+E09,bonus,300,USD,Referral bonus

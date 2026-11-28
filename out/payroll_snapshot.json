@@ -1,0 +1,686 @@
+{
+  "period": "2026-10",
+  "working_days_in_month": 22,
+  "fx": {
+    "USD": "1",
+    "EUR": "1.08",
+    "RSD": "0.0092"
+  },
+  "employees": [
+    {
+      "employee_id": "E01",
+      "name": "Ana Petrovic",
+      "slack_user_id": "U01AP",
+      "contract_type": "FTE_MONTHLY",
+      "country": "RS",
+      "contract_currency": "RSD",
+      "rate": "250000",
+      "payout_method": "bank",
+      "start_date": "2024-03-01",
+      "end_date": null,
+      "worked_days": 22,
+      "working_days_in_month": 22,
+      "base_contract_currency_exact": "250000",
+      "base_note": "salary 250000 x 22/22 working days",
+      "adjustments": [
+        {
+          "type": "bonus",
+          "amount": "20000",
+          "currency": "RSD",
+          "amount_usd_exact": "184.0000",
+          "comment": "Q3 performance bonus"
+        }
+      ],
+      "paid_units": null,
+      "paid_unit": null,
+      "paid_activity": [],
+      "excluded_activity": [],
+      "gross_usd_exact": "2484.0000",
+      "withholding_usd_exact": "248.400000",
+      "platform_fee_usd_exact": "0",
+      "fee_deducted_usd_exact": "0",
+      "net_usd_exact": "2235.600000",
+      "gross_usd": "2484.00",
+      "withholding_usd": "248.40",
+      "platform_fee_usd": "0.00",
+      "fee_payer": "company",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "2235.60",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E02",
+      "name": "Marko Jovanovic",
+      "slack_user_id": "U02MJ",
+      "contract_type": "FTE_MONTHLY",
+      "country": "RS",
+      "contract_currency": "EUR",
+      "rate": "2800",
+      "payout_method": "bank",
+      "start_date": "2026-10-15",
+      "end_date": null,
+      "worked_days": 12,
+      "working_days_in_month": 22,
+      "base_contract_currency_exact": "1527.272727272727272727272727",
+      "base_note": "salary 2800 x 12/22 working days",
+      "adjustments": [],
+      "paid_units": null,
+      "paid_unit": null,
+      "paid_activity": [],
+      "excluded_activity": [],
+      "gross_usd_exact": "1649.454545454545454545454545",
+      "withholding_usd_exact": "164.9454545454545454545454545",
+      "platform_fee_usd_exact": "0",
+      "fee_deducted_usd_exact": "0",
+      "net_usd_exact": "1484.509090909090909090909090",
+      "gross_usd": "1649.45",
+      "withholding_usd": "164.95",
+      "platform_fee_usd": "0.00",
+      "fee_payer": "company",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "1484.51",
+      "rounding_note": "Reported net is rounded from exact gross - withholding - deducted fee. Rounded components differ from rounded net by 0.01 USD.",
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E03",
+      "name": "Liam Carter",
+      "slack_user_id": "U03LC",
+      "contract_type": "HOURLY",
+      "country": "GB",
+      "contract_currency": "USD",
+      "rate": "22",
+      "payout_method": "payoneer",
+      "start_date": "2025-01-10",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "2123.0",
+      "base_note": "rate x 96.5 hours",
+      "adjustments": [],
+      "paid_units": "96.5",
+      "paid_unit": "hours",
+      "paid_activity": [
+        {
+          "import_id": "ST-1001",
+          "units": "96.5",
+          "unit": "hours",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [],
+      "gross_usd_exact": "2123.0",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "30",
+      "fee_deducted_usd_exact": "30",
+      "net_usd_exact": "2093.0",
+      "gross_usd": "2123.00",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "30.00",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "30.00",
+      "net_usd": "2093.00",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E04",
+      "name": "Sofia Rossi",
+      "slack_user_id": "U04SR",
+      "contract_type": "HOURLY",
+      "country": "IT",
+      "contract_currency": "EUR",
+      "rate": "18",
+      "payout_method": "wise",
+      "start_date": "2025-06-01",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "2160",
+      "base_note": "rate x 120 hours",
+      "adjustments": [],
+      "paid_units": "120",
+      "paid_unit": "hours",
+      "paid_activity": [
+        {
+          "import_id": "ST-1002",
+          "units": "120",
+          "unit": "hours",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [
+        {
+          "import_id": "ST-1002",
+          "units": "120",
+          "unit": "hours",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": "duplicate_import"
+        }
+      ],
+      "gross_usd_exact": "2332.80",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "5",
+      "fee_deducted_usd_exact": "5",
+      "net_usd_exact": "2327.80",
+      "gross_usd": "2332.80",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "5.00",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "2327.80",
+      "rounding_note": null,
+      "flag_codes": [
+        "duplicate_import"
+      ]
+    },
+    {
+      "employee_id": "E05",
+      "name": "Diego Fernandez",
+      "slack_user_id": "U05DF",
+      "contract_type": "PER_LESSON",
+      "country": "MX",
+      "contract_currency": "USD",
+      "rate": "9",
+      "payout_method": "payoneer",
+      "start_date": "2024-09-01",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "1260",
+      "base_note": "rate x 140 lessons",
+      "adjustments": [
+        {
+          "type": "advance_deduction",
+          "amount": "-200",
+          "currency": "USD",
+          "amount_usd_exact": "-200",
+          "comment": "Advance paid on 2026-10-05"
+        }
+      ],
+      "paid_units": "140",
+      "paid_unit": "lessons",
+      "paid_activity": [
+        {
+          "import_id": "DS-2001",
+          "units": "140",
+          "unit": "lessons",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [],
+      "gross_usd_exact": "1060",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "21.20",
+      "fee_deducted_usd_exact": "21.20",
+      "net_usd_exact": "1038.80",
+      "gross_usd": "1060.00",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "21.20",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "21.20",
+      "net_usd": "1038.80",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E06",
+      "name": "Aylin Kaya",
+      "slack_user_id": "U06AK",
+      "contract_type": "PER_LESSON",
+      "country": "TR",
+      "contract_currency": "USD",
+      "rate": "8",
+      "payout_method": "payoneer",
+      "start_date": "2025-02-15",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "704",
+      "base_note": "rate x 88 lessons",
+      "adjustments": [],
+      "paid_units": "88",
+      "paid_unit": "lessons",
+      "paid_activity": [
+        {
+          "import_id": "DS-2002",
+          "units": "88",
+          "unit": "lessons",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [],
+      "gross_usd_exact": "704",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "14.08",
+      "fee_deducted_usd_exact": "14.08",
+      "net_usd_exact": "689.92",
+      "gross_usd": "704.00",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "14.08",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "14.08",
+      "net_usd": "689.92",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E07",
+      "name": "Nikola Ilic",
+      "slack_user_id": "U07NI",
+      "contract_type": "PER_LESSON",
+      "country": "RS",
+      "contract_currency": "RSD",
+      "rate": "1100",
+      "payout_method": "bank",
+      "start_date": "2025-11-01",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "70400",
+      "base_note": "rate x 64 lessons",
+      "adjustments": [],
+      "paid_units": "64",
+      "paid_unit": "lessons",
+      "paid_activity": [
+        {
+          "import_id": "DS-2003",
+          "units": "64",
+          "unit": "lessons",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [],
+      "gross_usd_exact": "647.6800",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "0",
+      "fee_deducted_usd_exact": "0",
+      "net_usd_exact": "647.6800",
+      "gross_usd": "647.68",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "0.00",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "647.68",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E08",
+      "name": "Julia Nowak",
+      "slack_user_id": "U08JN",
+      "contract_type": "HOURLY",
+      "country": "PL",
+      "contract_currency": "EUR",
+      "rate": "20",
+      "payout_method": "wise",
+      "start_date": "2025-04-01",
+      "end_date": "2026-10-20",
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "1360",
+      "base_note": "rate x 68 hours",
+      "adjustments": [],
+      "paid_units": "68",
+      "paid_unit": "hours",
+      "paid_activity": [
+        {
+          "import_id": "ST-1003",
+          "units": "68",
+          "unit": "hours",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-20",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [
+        {
+          "import_id": "ST-1004",
+          "units": "6",
+          "unit": "hours",
+          "period_from": "2026-10-21",
+          "period_to": "2026-10-31",
+          "exclude_code": "activity_outside_employment"
+        }
+      ],
+      "gross_usd_exact": "1468.80",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "5",
+      "fee_deducted_usd_exact": "5",
+      "net_usd_exact": "1463.80",
+      "gross_usd": "1468.80",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "5.00",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1463.80",
+      "rounding_note": null,
+      "flag_codes": [
+        "activity_outside_employment"
+      ]
+    },
+    {
+      "employee_id": "E09",
+      "name": "Omar Haddad",
+      "slack_user_id": "U09OH",
+      "contract_type": "FTE_MONTHLY",
+      "country": "AE",
+      "contract_currency": "USD",
+      "rate": "3200",
+      "payout_method": "payoneer",
+      "start_date": "2023-12-01",
+      "end_date": null,
+      "worked_days": 22,
+      "working_days_in_month": 22,
+      "base_contract_currency_exact": "3200",
+      "base_note": "salary 3200 x 22/22 working days",
+      "adjustments": [
+        {
+          "type": "bonus",
+          "amount": "300",
+          "currency": "USD",
+          "amount_usd_exact": "300",
+          "comment": "Referral bonus"
+        }
+      ],
+      "paid_units": null,
+      "paid_unit": null,
+      "paid_activity": [],
+      "excluded_activity": [],
+      "gross_usd_exact": "3500",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "30",
+      "fee_deducted_usd_exact": "0",
+      "net_usd_exact": "3500",
+      "gross_usd": "3500.00",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "30.00",
+      "fee_payer": "company",
+      "fee_deducted_usd": "0.00",
+      "net_usd": "3500.00",
+      "rounding_note": null,
+      "flag_codes": []
+    },
+    {
+      "employee_id": "E10",
+      "name": "Elena Popescu",
+      "slack_user_id": "U10EP",
+      "contract_type": "PER_LESSON",
+      "country": "RO",
+      "contract_currency": "EUR",
+      "rate": "10",
+      "payout_method": "wise",
+      "start_date": "2025-08-01",
+      "end_date": null,
+      "worked_days": null,
+      "working_days_in_month": null,
+      "base_contract_currency_exact": "1020",
+      "base_note": "rate x 102 lessons",
+      "adjustments": [],
+      "paid_units": "102",
+      "paid_unit": "lessons",
+      "paid_activity": [
+        {
+          "import_id": "DS-2004",
+          "units": "102",
+          "unit": "lessons",
+          "period_from": "2026-10-01",
+          "period_to": "2026-10-31",
+          "exclude_code": null
+        }
+      ],
+      "excluded_activity": [],
+      "gross_usd_exact": "1101.60",
+      "withholding_usd_exact": "0",
+      "platform_fee_usd_exact": "5",
+      "fee_deducted_usd_exact": "5",
+      "net_usd_exact": "1096.60",
+      "gross_usd": "1101.60",
+      "withholding_usd": "0.00",
+      "platform_fee_usd": "5.00",
+      "fee_payer": "employee",
+      "fee_deducted_usd": "5.00",
+      "net_usd": "1096.60",
+      "rounding_note": null,
+      "flag_codes": []
+    }
+  ],
+  "flags": [
+    {
+      "code": "duplicate_import",
+      "employee_id": "E04",
+      "import_id": "ST-1002",
+      "reason": "Duplicate import ST-1002 was submitted 2 times with the same employee, source, period, units, and unit. Copies after the first were not added. Paid units count this import once (120 hours)."
+    },
+    {
+      "code": "unknown_employee",
+      "employee_id": "E11",
+      "import_id": "DS-2005",
+      "reason": "Activity import DS-2005 references employee_id E11, who is not in the employee roster. No payroll row was created. The 30 lessons were not paid."
+    },
+    {
+      "code": "activity_outside_employment",
+      "employee_id": "E08",
+      "import_id": "ST-1004",
+      "reason": "Period 2026-10-21 to 2026-10-31 is outside employment 2025-04-01 to 2026-10-20. These 6 hours were not paid. The row was not split."
+    }
+  ],
+  "reconciliation": [
+    {
+      "employee_id": "E01",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "2484.00",
+        "withholding_usd": "248.40",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "2235.60"
+      },
+      "manual": {
+        "gross_usd": "2484.00",
+        "withholding_usd": "248.40",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "2235.60"
+      },
+      "fields": []
+    },
+    {
+      "employee_id": "E02",
+      "match": false,
+      "who_is_right": "engine",
+      "reason": "Engine is right. FTE_MONTHLY pay is prorated: salary 2800 EUR x 12/22 working days, then converted at the October FX rate. The manual payroll uses a full month.",
+      "engine": {
+        "gross_usd": "1649.45",
+        "withholding_usd": "164.95",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "1484.51"
+      },
+      "manual": {
+        "gross_usd": "3024.00",
+        "withholding_usd": "302.40",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "2721.60"
+      },
+      "fields": [
+        "gross_usd",
+        "withholding_usd",
+        "net_usd"
+      ]
+    },
+    {
+      "employee_id": "E03",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "2123.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "30.00",
+        "net_usd": "2093.00"
+      },
+      "manual": {
+        "gross_usd": "2123.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "30.00",
+        "net_usd": "2093.00"
+      },
+      "fields": []
+    },
+    {
+      "employee_id": "E04",
+      "match": false,
+      "who_is_right": "engine",
+      "reason": "Engine is right. Duplicate import ST-1002 was submitted 2 times with the same employee, source, period, units, and unit. Copies after the first were not added. Paid units count this import once (120 hours). The manual gross matches the doubled import.",
+      "engine": {
+        "gross_usd": "2332.80",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "2327.80"
+      },
+      "manual": {
+        "gross_usd": "4665.60",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "4660.60"
+      },
+      "fields": [
+        "gross_usd",
+        "net_usd"
+      ]
+    },
+    {
+      "employee_id": "E05",
+      "match": false,
+      "who_is_right": "engine",
+      "reason": "Engine is right. Adjustments are part of gross (advance_deduction -200 USD). The platform fee is calculated on gross after adjustments.",
+      "engine": {
+        "gross_usd": "1060.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "21.20",
+        "net_usd": "1038.80"
+      },
+      "manual": {
+        "gross_usd": "1260.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "25.20",
+        "net_usd": "1234.80"
+      },
+      "fields": [
+        "gross_usd",
+        "fee_deducted_usd",
+        "net_usd"
+      ]
+    },
+    {
+      "employee_id": "E06",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "704.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "14.08",
+        "net_usd": "689.92"
+      },
+      "manual": {
+        "gross_usd": "704.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "14.08",
+        "net_usd": "689.92"
+      },
+      "fields": []
+    },
+    {
+      "employee_id": "E07",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "647.68",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "647.68"
+      },
+      "manual": {
+        "gross_usd": "647.68",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "647.68"
+      },
+      "fields": []
+    },
+    {
+      "employee_id": "E08",
+      "match": false,
+      "who_is_right": "engine",
+      "reason": "Engine is right. Period 2026-10-21 to 2026-10-31 is outside employment 2025-04-01 to 2026-10-20. These 6 hours were not paid. The row was not split. The manual payroll includes units outside employment.",
+      "engine": {
+        "gross_usd": "1468.80",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "1463.80"
+      },
+      "manual": {
+        "gross_usd": "1598.40",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "1593.40"
+      },
+      "fields": [
+        "gross_usd",
+        "net_usd"
+      ]
+    },
+    {
+      "employee_id": "E09",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "3500.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "3500.00"
+      },
+      "manual": {
+        "gross_usd": "3500.00",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "0.00",
+        "net_usd": "3500.00"
+      },
+      "fields": []
+    },
+    {
+      "employee_id": "E10",
+      "match": true,
+      "who_is_right": "both",
+      "reason": "Engine and the manual payroll agree.",
+      "engine": {
+        "gross_usd": "1101.60",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "1096.60"
+      },
+      "manual": {
+        "gross_usd": "1101.60",
+        "withholding_usd": "0.00",
+        "fee_deducted_usd": "5.00",
+        "net_usd": "1096.60"
+      },
+      "fields": []
+    }
+  ]
+}

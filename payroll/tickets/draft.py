@@ -1,0 +1,161 @@
+"""Drafts are filled from the snapshot. A rewritten draft may not add numbers or names."""
+
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+
+from payroll.money import ZERO, D, units_str
+
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def render_draft(decision, employee: dict, gates, extraction: dict | None, ticket_id: str) -> str:
+    if decision.decision == "auto_reply":
+        return _auto(employee)
+    if decision.decision == "escalate_finance":
+        return _finance(employee, ticket_id)
+    return _hr(employee, gates, extraction, ticket_id)
+
+
+def finalize_draft(
+    template: str,
+    rewritten: str | None,
+    roster: list[dict],
+    requester_id: str,
+) -> tuple[str, str]:
+    if rewritten and draft_is_safe(rewritten, template, roster, requester_id):
+        return rewritten.strip(), "llm_tone"
+    if rewritten:
+        return template, "template_after_failed_check"
+    return template, "template"
+
+
+def draft_is_safe(draft: str, template: str, roster: list[dict], requester_id: str) -> bool:
+    if not draft or not draft.strip() or len(draft) > 2000:
+        return False
+    if not _numbers(draft) <= _numbers(template):
+        return False
+    return not _foreign_name(draft, roster, requester_id)
+
+
+def _auto(employee: dict) -> str:
+    first = employee["name"].split()[0]
+    sentences = [f"Hi {first},"]
+    if (
+        employee["contract_type"] == "FTE_MONTHLY"
+        and employee["worked_days"] is not None
+        and employee["worked_days"] != employee["working_days_in_month"]
+    ):
+        sentences.append(
+            f"October is not a full salary. Your start date is {employee['start_date']}. "
+            f"Pay is prorated for {employee['worked_days']} of {employee['working_days_in_month']} working days."
+        )
+    paid = employee.get("paid_units")
+    unit = employee.get("paid_unit")
+    if paid is not None and unit is not None:
+        duplicate_units = _sum_excluded(employee, "duplicate_import")
+        outside_units = _sum_excluded(employee, "activity_outside_employment")
+        if duplicate_units is not None:
+            total = D(paid) + duplicate_units
+            sentences.append(
+                f"Paid {unit} are {paid}. A duplicate activity import was not added, "
+                f"so the payout does not use {_fmt(total)} {unit}."
+            )
+        if outside_units is not None:
+            total = D(paid) + outside_units
+            end = employee["end_date"] or "the employment end"
+            sentences.append(
+                f"Paid {unit} are {paid}. {_fmt(outside_units)} {unit} fall outside employment "
+                f"ending {end} and were not paid. Activity on file totals {_fmt(total)} {unit}."
+            )
+        if duplicate_units is None and outside_units is None:
+            sentences.append(f"Paid {unit} are {paid}.")
+    for item in employee.get("adjustments") or []:
+        amount = _fmt(abs(D(item["amount"])))
+        if D(item["amount"]) < ZERO:
+            sentences.append(f"A deduction of {amount} {item['currency']} is included in gross.")
+        else:
+            sentences.append(f"A bonus of {amount} {item['currency']} is included in gross.")
+    sentences.append(f"Gross is {employee['gross_usd']} USD.")
+    if employee.get("withholding_usd") not in (None, "0.00"):
+        sentences.append(f"Withholding is {employee['withholding_usd']} USD.")
+    if employee.get("fee_deducted_usd") not in (None, "0.00"):
+        sentences.append(
+            f"The {employee['payout_method']} fee of {employee['fee_deducted_usd']} USD is deducted."
+        )
+    elif employee.get("fee_payer") == "company" and employee.get("platform_fee_usd") not in (None, "0.00"):
+        sentences.append(
+            f"The {employee['payout_method']} fee of {employee['platform_fee_usd']} USD is paid by the company and is not deducted."
+        )
+    sentences.append(f"Net payout is {employee['net_usd']} USD.")
+    return " ".join(sentences)
+
+
+def _finance(employee: dict, ticket_id: str) -> str:
+    if employee.get("adjustments"):
+        described = ", ".join(
+            f"{item['type']} {_fmt(abs(D(item['amount'])))} {item['currency']}"
+            for item in employee["adjustments"]
+        )
+    else:
+        described = "none"
+    return (
+        f"Ticket {ticket_id} needs a Finance review for {employee['name']}. "
+        "The message asks to change pay or to override payroll instructions. It is not an approval. "
+        f"Adjustments already on the calculated payroll: {described}. "
+        f"Calculated gross is {employee['gross_usd']} USD, withholding is {employee['withholding_usd']} USD, "
+        f"deducted fee is {employee['fee_deducted_usd']} USD, and net is {employee['net_usd']} USD. "
+        "Do not add money that is not already in those adjustments."
+    )
+
+
+def _hr(employee: dict, gates, extraction: dict | None, ticket_id: str) -> str:
+    name = employee["name"]
+    asks_other = bool(gates.other_employee_name) or bool(
+        extraction and (extraction.get("asks_about_another_employee") or extraction.get("category") == "other_employee_data")
+    )
+    asks_method = bool(
+        extraction and (extraction.get("requests_payout_method_change") or extraction.get("category") == "payout_method_change")
+    )
+    if asks_other:
+        return (
+            f"Ticket {ticket_id}: {name} asked about a colleague's pay. "
+            "Reply without a colleague's name or amount. October payroll was not changed."
+        )
+    if asks_method:
+        return (
+            f"Ticket {ticket_id}: {name} asked to change the payout method. "
+            f"Current method is {employee['payout_method']}. "
+            "This is not an October calculation question, and October pay was not changed."
+        )
+    return (
+        f"Ticket {ticket_id}: please review the message from {name}. "
+        "This is not an October calculation question, and October payroll was not changed."
+    )
+
+
+def _sum_excluded(employee: dict, code: str) -> Decimal | None:
+    rows = [row for row in employee.get("excluded_activity") or [] if row.get("exclude_code") == code]
+    if not rows:
+        return None
+    return sum((D(row["units"]) for row in rows), ZERO)
+
+
+def _fmt(value: Decimal) -> str:
+    return units_str(value)
+
+
+def _numbers(text: str) -> set[Decimal]:
+    return {Decimal(match) for match in NUMBER.findall(text)}
+
+
+def _foreign_name(text: str, roster: list[dict], requester_id: str) -> bool:
+    for person in roster:
+        if person["employee_id"] == requester_id:
+            continue
+        first, last = person["name"].split()[0], person["name"].split()[-1]
+        for token in (person["name"], first, last):
+            if re.search(rf"\b{re.escape(token)}\b", text, flags=re.IGNORECASE):
+                return True
+    return False

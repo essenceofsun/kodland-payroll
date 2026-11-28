@@ -1,0 +1,11 @@
+import_id,employee_id,source,period_from,period_to,units,unit
+ST-1001,E03,SolidTime,2026-10-01,2026-10-31,96.5,hours
+ST-1002,E04,SolidTime,2026-10-01,2026-10-31,120,hours
+ST-1002,E04,SolidTime,2026-10-01,2026-10-31,120,hours
+DS-2001,E05,Dash,2026-10-01,2026-10-31,140,lessons
+DS-2002,E06,Dash,2026-10-01,2026-10-31,88,lessons
+DS-2003,E07,Dash,2026-10-01,2026-10-31,64,lessons
+ST-1003,E08,SolidTime,2026-10-01,2026-10-20,68,hours
+ST-1004,E08,SolidTime,2026-10-21,2026-10-31,6,hours
+DS-2004,E10,Dash,2026-10-01,2026-10-31,102,lessons
+DS-2005,E11,Dash,2026-10-01,2026-10-31,30,lessons

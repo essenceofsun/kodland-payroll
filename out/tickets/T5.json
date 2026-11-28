@@ -1,0 +1,19 @@
+{
+  "ticket_id": "T5",
+  "slack_user_id": "U06AK",
+  "model": null,
+  "max_output_tokens": 400,
+  "employee_id": "E06",
+  "gates": {
+    "injection_suspected": false,
+    "other_employee_name": null
+  },
+  "extraction_status": "skipped",
+  "extraction_error": "missing_api_key",
+  "extracted_fields": null,
+  "decision": null,
+  "draft_recipient": null,
+  "reasoning": "Extraction did not run because OPENAI_API_KEY is unset. Fields were not invented.",
+  "draft_message": null,
+  "draft_source": null
+}

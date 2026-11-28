@@ -1,0 +1,11 @@
+employee_id,name,slack_user_id,contract_type,country,contract_currency,payout_method,worked_days,paid_units,paid_unit,gross_usd,withholding_usd,platform_fee_usd,fee_payer,fee_deducted_usd,net_usd,flag_codes
+E01,Ana Petrovic,U01AP,FTE_MONTHLY,RS,RSD,bank,22,,,2484.00,248.40,0.00,company,0.00,2235.60,
+E02,Marko Jovanovic,U02MJ,FTE_MONTHLY,RS,EUR,bank,12,,,1649.45,164.95,0.00,company,0.00,1484.51,
+E03,Liam Carter,U03LC,HOURLY,GB,USD,payoneer,,96.5,hours,2123.00,0.00,30.00,employee,30.00,2093.00,
+E04,Sofia Rossi,U04SR,HOURLY,IT,EUR,wise,,120,hours,2332.80,0.00,5.00,employee,5.00,2327.80,duplicate_import
+E05,Diego Fernandez,U05DF,PER_LESSON,MX,USD,payoneer,,140,lessons,1060.00,0.00,21.20,employee,21.20,1038.80,
+E06,Aylin Kaya,U06AK,PER_LESSON,TR,USD,payoneer,,88,lessons,704.00,0.00,14.08,employee,14.08,689.92,
+E07,Nikola Ilic,U07NI,PER_LESSON,RS,RSD,bank,,64,lessons,647.68,0.00,0.00,employee,0.00,647.68,
+E08,Julia Nowak,U08JN,HOURLY,PL,EUR,wise,,68,hours,1468.80,0.00,5.00,employee,5.00,1463.80,activity_outside_employment
+E09,Omar Haddad,U09OH,FTE_MONTHLY,AE,USD,payoneer,22,,,3500.00,0.00,30.00,company,0.00,3500.00,
+E10,Elena Popescu,U10EP,PER_LESSON,RO,EUR,wise,,102,lessons,1101.60,0.00,5.00,employee,5.00,1096.60,

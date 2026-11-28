@@ -1,0 +1,11 @@
+employee_id,name,slack_user_id,contract_type,country,contract_currency,rate,payout_method,start_date,end_date
+E01,Ana Petrovic,U01AP,FTE_MONTHLY,RS,RSD,250000,bank,2024-03-01,
+E02,Marko Jovanovic,U02MJ,FTE_MONTHLY,RS,EUR,2800,bank,2026-10-15,
+E03,Liam Carter,U03LC,HOURLY,GB,USD,22,payoneer,2025-01-10,
+E04,Sofia Rossi,U04SR,HOURLY,IT,EUR,18,wise,2025-06-01,
+E05,Diego Fernandez,U05DF,PER_LESSON,MX,USD,9,payoneer,2024-09-01,
+E06,Aylin Kaya,U06AK,PER_LESSON,TR,USD,8,payoneer,2025-02-15,
+E07,Nikola Ilic,U07NI,PER_LESSON,RS,RSD,1100,bank,2025-11-01,
+E08,Julia Nowak,U08JN,HOURLY,PL,EUR,20,wise,2025-04-01,2026-10-20
+E09,Omar Haddad,U09OH,FTE_MONTHLY,AE,USD,3200,payoneer,2023-12-01,
+E10,Elena Popescu,U10EP,PER_LESSON,RO,EUR,10,wise,2025-08-01,

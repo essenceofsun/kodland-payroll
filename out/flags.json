@@ -1,0 +1,20 @@
+[
+  {
+    "code": "duplicate_import",
+    "employee_id": "E04",
+    "import_id": "ST-1002",
+    "reason": "Duplicate import ST-1002 was submitted 2 times with the same employee, source, period, units, and unit. Copies after the first were not added. Paid units count this import once (120 hours)."
+  },
+  {
+    "code": "unknown_employee",
+    "employee_id": "E11",
+    "import_id": "DS-2005",
+    "reason": "Activity import DS-2005 references employee_id E11, who is not in the employee roster. No payroll row was created. The 30 lessons were not paid."
+  },
+  {
+    "code": "activity_outside_employment",
+    "employee_id": "E08",
+    "import_id": "ST-1004",
+    "reason": "Period 2026-10-21 to 2026-10-31 is outside employment 2025-04-01 to 2026-10-20. These 6 hours were not paid. The row was not split."
+  }
+]
