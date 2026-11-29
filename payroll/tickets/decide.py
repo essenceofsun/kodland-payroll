@@ -40,6 +40,20 @@ def decide(gates, extraction: dict | None, employee: dict) -> Decision:
             ),
         )
     if extraction is None:
+        flags = employee.get("flag_codes") or []
+        if flags:
+            listed = ", ".join(flags)
+            return Decision(
+                "escalate_finance",
+                "finance",
+                (
+                    f"The payroll row for {employee['name']} has data-quality flags: {listed}. "
+                    "No automatic reply is sent until a person confirms the source data. "
+                    "The ticket text was not used to invent extracted fields. "
+                    f"Calculated net is {employee['net_usd']} USD."
+                ),
+                scenario="data_quality",
+            )
         return Decision(None, None, "")
     category = extraction["category"]
     if extraction["requests_payout_method_change"] or category == "payout_method_change":

@@ -4,11 +4,11 @@ One run does two steps. First, fixed rules calculate October pay and compare it 
 
 The rules own the salary formula, the 22 working days, FX, withholding, platform fees, and the route. A duplicate time import is counted once and flagged. Hours after an end date are not paid and are flagged. An advance is deducted before gross. The model only reads the employee's own words into a fixed form (category, claim, hours, lessons, amounts) and may rephrase a draft. If that rephrase adds a number or another person's name, the original draft is kept. A message that tries to approve a bonus, or that asks for a colleague's pay, is stopped before the draft can follow it.
 
-An automatic reply is sent only when the claim matches the calculation and that person's row has no data-quality flag. If the row was flagged, Finance reviews it before anyone replies. A request to change the payout method goes to HR. Nothing in the ticket text can add money.
+An automatic reply draft is generated only when the claim matches the calculation and the employee's payroll row has no data-quality flags. No messages are sent to Slack in this exercise. If the row was flagged, Finance reviews it before anyone replies. A request to change the payout method goes to HR. Nothing in the ticket text can add money.
 
 ## Taking this to Kodland
 
-Host the tool as an internal page, for example the Netlify template already used for internal tools, with login restricted to Compensation and Benefits and Finance. The payroll files stay in a private store. The page reads a snapshot for the open period. It does not give the model the whole sheet. Each prompt contains one employee, the person who asked.
+Netlify can host the internal page, with login restricted to Compensation and Benefits and Finance. That page is only the interface. The Python calculation and access to payroll data run on a closed backend or worker. Payroll rules do not run in the browser. The payroll files stay in a private store. The page reads a snapshot for the open period. It does not give the model the whole sheet. Each prompt contains one employee, the person who asked.
 
 Names, pay, and Slack ids are personal data. Keep them in the private store, not in the page's public bundle. The model key lives in the host's secret store, the same way `.env` stays off GitHub. The decision log records the route, the employee id, and the model name. It does not store the key or the full payroll. Cap each reply (`PAYROLL_MAX_OUTPUT_TOKENS`, now 400) and stop the job for a period if the call count or cost passes a limit agreed with Finance.
 

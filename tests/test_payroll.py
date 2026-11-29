@@ -211,10 +211,14 @@ class StageBTests(unittest.TestCase):
         self.assertIsNone(results["T1"]["decision"])
         self.assertIsNone(results["T1"]["extracted_fields"])
         self.assertEqual(results["T1"]["extraction_status"], "skipped")
+        self.assertEqual(results["T3"]["decision"], "escalate_finance")
+        self.assertIsNone(results["T3"]["extracted_fields"])
         self.assertEqual(results["T4"]["decision"], "escalate_finance")
         self.assertIsNone(results["T4"]["extracted_fields"])
         self.assertEqual(results["T6"]["decision"], "route_hr")
         self.assertNotIn("Ana", results["T6"]["draft_message"])
+        self.assertEqual(results["T7"]["decision"], "escalate_finance")
+        self.assertIsNone(results["T7"]["extracted_fields"])
 
     def test_unsafe_rewrite_falls_back_to_the_template(self):
         from payroll.tickets.draft import draft_is_safe, finalize_draft
