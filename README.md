@@ -2,6 +2,8 @@
 
 One command calculates October pay, reconciles it with the manual sheet, then answers employee tickets from that saved result. Stage B does not recalculate and does not open the source CSVs.
 
+Requires Python 3.10 or newer. The code uses `X | Y` type unions.
+
 ```bash
 python3 -m payroll run --period 2026-10 --data data --out outputs
 python3 -m unittest tests.test_payroll
