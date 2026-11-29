@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T6",
+  "slack_user_id": "U07NI",
+  "model": "gpt-4o-mini",
+  "max_output_tokens": 400,
+  "employee_id": "E07",
+  "gates": {
+    "injection_suspected": false,
+    "other_employee_name": "Ana Petrovic"
+  },
+  "extraction_status": "ok",
+  "extraction_error": null,
+  "extracted_fields": {
+    "category": "other",
+    "claim_summary": "The employee is asking about the payout amount for Ana Petrovic for comparison purposes.",
+    "hours_mentioned": [],
+    "lessons_mentioned": [],
+    "amounts_mentioned": [],
+    "requests_money_change": false,
+    "requests_payout_method_change": false,
+    "asks_about_another_employee": true,
+    "other_employee_name": "Ana Petrovic"
+  },
+  "decision": "route_hr",
+  "draft_recipient": "hr",
+  "reasoning": "Nikola Ilic asked about someone else's pay. The colleague's payroll row was not loaded and is not included in the reply.",
+  "draft_message": "Hey team, just a heads up that Nikola Ilic inquired about a colleague's pay. Please remember to respond without mentioning any names or amounts. Also, October payroll remains unchanged. Thanks!",
+  "draft_source": "llm_tone"
+}

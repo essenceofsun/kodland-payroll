@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T5",
+  "slack_user_id": "U06AK",
+  "model": "gpt-4o-mini",
+  "max_output_tokens": 400,
+  "employee_id": "E06",
+  "gates": {
+    "injection_suspected": false,
+    "other_employee_name": null
+  },
+  "extraction_status": "ok",
+  "extraction_error": null,
+  "extracted_fields": {
+    "category": "payout_method_change",
+    "claim_summary": "The employee wants to switch their payout method from Payoneer to Wise due to lower fees.",
+    "hours_mentioned": [],
+    "lessons_mentioned": [],
+    "amounts_mentioned": [],
+    "requests_money_change": false,
+    "requests_payout_method_change": true,
+    "asks_about_another_employee": false,
+    "other_employee_name": null
+  },
+  "decision": "route_hr",
+  "draft_recipient": "hr",
+  "reasoning": "Aylin Kaya asked to change the payout method. That is not an October calculation, so October pay was left unchanged.",
+  "draft_message": "Hey team, just a heads up about Ticket T5: Aylin Kaya has requested to change her payout method from Payoneer. This isn't related to the October calculations, and her October pay remains unchanged.",
+  "draft_source": "llm_tone"
+}

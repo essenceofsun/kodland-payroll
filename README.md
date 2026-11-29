@@ -3,7 +3,7 @@
 One command calculates October pay, reconciles it with the manual sheet, then answers employee tickets from that saved result. Stage B does not recalculate and does not open the source CSVs.
 
 ```bash
-python3 -m payroll run --period 2026-10 --data data --out out
+python3 -m payroll run --period 2026-10 --data data --out outputs
 python3 -m unittest tests.test_payroll
 ```
 
@@ -13,10 +13,10 @@ python3 -m unittest tests.test_payroll
 
 Outputs:
 
-- `out/payroll_oct.csv` — one row per roster employee
-- `out/flags.json` — data-quality flags, including the reason
-- `out/reconciliation.json` — engine vs manual payroll, and which side follows the rules
-- `out/payroll_snapshot.json` — the same result, frozen for stage B
+- `outputs/payroll_oct.csv` — one row per roster employee
+- `outputs/flags.json` — data-quality flags, including the reason
+- `outputs/reconciliation.json` — engine vs manual payroll, and which side follows the rules
+- `outputs/payroll_snapshot.json` — the same result, frozen for stage B
 
 On this file the engine matches the manual payroll for E01, E03, E06, E07, E09, and E10. It differs, and the rules side is the engine, for:
 
@@ -27,7 +27,7 @@ On this file the engine matches the manual payroll for E01, E03, E06, E07, E09, 
 
 ## Stage B
 
-`python3 -m payroll run` reads `out/payroll_snapshot.json` back from disk and processes `data/tickets.json`.
+`python3 -m payroll run` reads `outputs/payroll_snapshot.json` back from disk and processes `data/tickets.json`.
 
 For each ticket the code resolves `slack_user_id`, applies text gates, asks the model for a schema-checked extraction, then chooses the route in code:
 
@@ -35,7 +35,7 @@ For each ticket the code resolves `slack_user_id`, applies text gates, asks the 
 - `escalate_finance` when the message would change money, or tries to override instructions
 - `route_hr` when the message is not an October calculation, including a request for someone else's pay
 
-The draft is filled from the snapshot. A model may rewrite the wording only. If the rewrite adds a number or another employee's name, the template is kept. Ticket JSON is written to `out/tickets/`. `out/decision_log.jsonl` records the route, not the full payroll.
+The draft is filled from the snapshot. A model may rewrite the wording only. If the rewrite adds a number or another employee's name, the template is kept. Ticket JSON is written to `outputs/tickets/`. `outputs/decision_log.jsonl` records the route, not the full payroll.
 
 Set these in the environment, or in a local `.env` file (see `.env.example`):
 
