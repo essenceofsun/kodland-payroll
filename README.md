@@ -8,6 +8,8 @@ One command calculates pay for 10 employees, flags suspicious input, reconciles 
 
 The LLM extracts structured information and may rephrase response drafts; payroll calculations and routing decisions remain in deterministic code.
 
+Input CSVs and `tickets.json` live in `data/`. The calculation reads employees, activity, and adjustments, writes `outputs/payroll_snapshot.json`, and does not open those CSVs again. Employee questions are checked only against that snapshot. The manual payroll file is used for reconciliation and is not shown in the drafts.
+
 The one-page note for an HR reader is [writeup.md](writeup.md).
 
 This repository was built in Cursor. Pay figures and routing decisions are covered by unit tests, not by the model.
