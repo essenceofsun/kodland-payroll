@@ -21,7 +21,10 @@ def process_tickets(snapshot: dict, tickets: list[dict], client) -> list[dict]:
 def _slack_index(roster: list[dict]) -> tuple[dict, set[str]]:
     grouped: dict[str, list[dict]] = {}
     for employee in roster:
-        grouped.setdefault(employee["slack_user_id"], []).append(employee)
+        slack_user_id = (employee.get("slack_user_id") or "").strip()
+        if not slack_user_id:
+            continue
+        grouped.setdefault(slack_user_id, []).append(employee)
     unique = {}
     duplicated = set()
     for slack_user_id, people in grouped.items():
@@ -35,14 +38,14 @@ def _slack_index(roster: list[dict]) -> tuple[dict, set[str]]:
 def _one(ticket: dict, by_slack: dict, duplicated: set[str], roster: list[dict], client) -> dict:
     limit = client.max_output_tokens if client is not None else DEFAULT_MAX_OUTPUT_TOKENS
     model = client.model if client is not None else None
-    employee = by_slack.get(ticket.get("slack_user_id"))
+    employee = by_slack.get((ticket.get("slack_user_id") or "").strip())
     base = {
         "ticket_id": ticket.get("ticket_id"),
         "slack_user_id": ticket.get("slack_user_id"),
         "model": model,
         "max_output_tokens": limit,
     }
-    slack_user_id = ticket.get("slack_user_id")
+    slack_user_id = (ticket.get("slack_user_id") or "").strip()
     if slack_user_id in duplicated:
         return _human_ticket(
             base,

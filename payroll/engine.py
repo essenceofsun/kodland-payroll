@@ -30,7 +30,10 @@ from payroll.reconcile import reconcile
 def _duplicate_slack_flags(employees: list[dict]) -> list[dict]:
     grouped: dict[str, list[str]] = {}
     for person in employees:
-        grouped.setdefault(person["slack_user_id"], []).append(person["employee_id"])
+        slack_user_id = (person.get("slack_user_id") or "").strip()
+        if not slack_user_id:
+            continue
+        grouped.setdefault(slack_user_id, []).append(person["employee_id"])
     flags = []
     for slack_user_id, employee_ids in grouped.items():
         if len(employee_ids) < 2 or not slack_user_id:

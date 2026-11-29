@@ -139,6 +139,20 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result["extraction_error"], "duplicate_slack_user_id")
         self.assertIsNone(result["extracted_fields"])
 
+    def test_blank_slack_id_is_not_treated_as_a_duplicate(self):
+        from payroll.tickets.pipeline import process_tickets
+
+        snapshot = october()
+        snapshot["employees"][0]["slack_user_id"] = ""
+        snapshot["employees"][1]["slack_user_id"] = " "
+        result = process_tickets(
+            snapshot,
+            [{"ticket_id": "TX", "slack_user_id": "", "text": "Hello"}],
+            None,
+        )[0]
+        self.assertEqual(result["extraction_error"], "unknown_slack_user")
+        self.assertIsNone(result["employee_id"])
+
     def test_rules_modules_do_not_import_the_model_client(self):
         for name in ("engine.py", "reconcile.py", "period.py", "money.py", "load.py"):
             tree = ast.parse((ROOT / "payroll" / name).read_text(encoding="utf-8"))
