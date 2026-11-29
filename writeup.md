@@ -25,3 +25,7 @@ Questions to settle first:
 5. Can hours logged after a leaving date ever be paid, or are they always excluded?
 
 This exercise does not post to Slack, does not read a live Google Sheet, and encodes only the October 2026 rules. Those are the next steps after HR answers the questions above.
+
+## How the code was written
+
+I used Cursor as an AI coding assistant to develop and refine the implementation, tests, and documentation. I reviewed the generated changes against the assignment rules and sample cases. Payroll amounts are calculated deterministically in Python, and routing decisions are made by code using validated extraction results and hard-coded rules. Automated tests cover the calculation and routing logic. The LLM does not calculate pay or make final routing decisions.
