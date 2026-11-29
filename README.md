@@ -22,7 +22,7 @@ payroll/              Calculation engine and ticket pipeline
 tests/                Unit tests, including runs with no API key
 writeup.md            One-page note: rules vs model, production, questions for HR
 README.md             How to run
-.env.example          Variable names only. No secret.
+.env.example          Variable names only. No API keys.
 ```
 
 ## How to run
