@@ -38,6 +38,8 @@ python3 -m payroll run --period 2026-10 --data data --out outputs
 
 The test command does not call the network. The run command writes `outputs/`.
 
+The same tests run on every push: [tests workflow](https://github.com/essenceofsun/kodland-payroll/actions/workflows/tests.yml).
+
 ## API configuration
 
 Copy the example and put your key only in the local file. `.env` is gitignored.
