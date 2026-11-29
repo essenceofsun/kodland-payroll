@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This is a small prototype for Kodland's October 2026 payroll. It replaces two manual steps: calculating pay in a spreadsheet, and answering employee questions about that pay.
+This prototype demonstrates two payroll tasks on the provided files: calculating pay and preparing replies to employee questions. It does not replace Slack or Google Sheets.
 
 One command calculates pay for 10 employees, flags suspicious input, reconciles the result with HR's manual sheet, then drafts a reply for each of 7 Slack tickets. It does not send those replies to Slack. It writes draft text to files.
 
@@ -61,7 +61,7 @@ PAYROLL_MAX_OUTPUT_TOKENS=400
 
 With a key, each ticket JSON has extracted fields, a decision, reasoning, and a draft. The model sees one employee row, not the whole payroll.
 
-Without a key, the payroll files are still written. Ticket text is not turned into invented fields. Tickets whose payroll row has a data-quality flag, plus the injection and privacy cases, still receive a route and a draft. The other tickets are saved with `extraction_status: skipped` and no decision.
+Without a key, the payroll files are still written. Ticket text is not turned into invented fields. Without extraction, flagged payroll rows default to Finance review, even when a keyed run might have routed that question to HR. Injection and privacy gates are handled directly from the ticket text. The other tickets are saved with `extraction_status: skipped` and no decision.
 
 ## Outputs
 
@@ -70,7 +70,7 @@ Without a key, the payroll files are still written. Ticket text is not turned in
 - `outputs/reconciliation.json` — engine vs the manual sheet, and who is right
 - `outputs/payroll_snapshot.json` — the same result, frozen before the ticket step
 - `outputs/tickets/T1.json` … `T7.json` — extracted fields, decision, reasoning, draft
-- `outputs/decision_log.jsonl` — route only, without the full payroll
+- `outputs/decision_log.jsonl` — processing metadata and routing decisions, without payroll amounts or full ticket text. This file describes the current prototype. The separate operational log and audit trail in [writeup.md](writeup.md) are a production proposal; they are not in this repository.
 
 The engine matches the manual sheet for E01, E03, E06, E07, E09, and E10. It differs, and the rules side is the engine, for:
 
