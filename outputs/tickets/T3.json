@@ -24,9 +24,9 @@
     "asks_about_another_employee": false,
     "other_employee_name": null
   },
-  "decision": "auto_reply",
-  "draft_recipient": "employee",
-  "reasoning": "The claim matches the calculated payroll for Sofia Rossi. Gross is 2332.80 USD, withholding is 0.00 USD, deducted fee is 5.00 USD, and net is 2327.80 USD. Paid hours are 120. Flags on this row: duplicate_import.",
-  "draft_message": "Hey Sofia, just a quick update on the payroll: Paid hours are 120. We didn't add a duplicate activity import, so the payout is based on 120 hours instead of 240. The gross amount is 2332.80 USD, and after deducting the Wise fee of 5.00 USD, the net payout comes to 2327.80 USD.",
+  "decision": "escalate_finance",
+  "draft_recipient": "finance",
+  "reasoning": "The claim for Sofia Rossi matches the calculated units, but the payroll row has data-quality flags: duplicate_import. No automatic reply is sent until a person confirms the source data. Calculated net is 2327.80 USD.",
+  "draft_message": "Hey team, just a heads up that Ticket T3 needs a Finance review for Sofia Rossi before we send any replies to the employee. There are some data-quality flags in the payroll row: duplicate_import. Please confirm the source data before we proceed with these figures. Paid hours are 120, and since a duplicate activity import wasn't added, the payout is based on 120 hours instead of 240. The calculated gross is 2332.80 USD, and after deducting the Wise fee of 5.00 USD, the net comes to 2327.80 USD. Just to clarify, this message is not an approval to change pay. Thanks!",
   "draft_source": "llm_tone"
 }

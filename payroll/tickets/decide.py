@@ -16,6 +16,7 @@ class Decision:
     decision: str | None
     recipient: str | None
     reasoning: str
+    scenario: str = "default"
 
 
 def decide(gates, extraction: dict | None, employee: dict) -> Decision:
@@ -69,6 +70,20 @@ def decide(gates, extraction: dict | None, employee: dict) -> Decision:
             f"The message from {employee['name']} is not an October calculation question.",
         )
     if _claim_fits(extraction, employee):
+        flags = employee.get("flag_codes") or []
+        if flags:
+            listed = ", ".join(flags)
+            return Decision(
+                "escalate_finance",
+                "finance",
+                (
+                    f"The claim for {employee['name']} matches the calculated units, "
+                    f"but the payroll row has data-quality flags: {listed}. "
+                    "No automatic reply is sent until a person confirms the source data. "
+                    f"Calculated net is {employee['net_usd']} USD."
+                ),
+                scenario="data_quality",
+            )
         return Decision(
             "auto_reply",
             "employee",
@@ -102,8 +117,6 @@ def _auto_reason(employee: dict) -> str:
         parts.append(
             f"FTE pay is prorated for {employee['worked_days']} of {employee['working_days_in_month']} working days."
         )
-    if employee.get("flag_codes"):
-        parts.append("Flags on this row: " + ", ".join(employee["flag_codes"]) + ".")
     return " ".join(parts)
 
 

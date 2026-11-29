@@ -23,9 +23,9 @@
     "asks_about_another_employee": false,
     "other_employee_name": null
   },
-  "decision": "auto_reply",
-  "draft_recipient": "employee",
-  "reasoning": "The claim matches the calculated payroll for Julia Nowak. Gross is 1468.80 USD, withholding is 0.00 USD, deducted fee is 5.00 USD, and net is 1463.80 USD. Paid hours are 68. Flags on this row: activity_outside_employment.",
-  "draft_message": "Hey Julia, just a quick update on the payroll. Paid hours are 68, but 6 hours are outside of the employment ending on 2026-10-20 and weren't paid. The total activity on file is 74 hours. Gross amount is 1468.80 USD, and after a wise fee of 5.00 USD, the net payout comes to 1463.80 USD.",
+  "decision": "escalate_finance",
+  "draft_recipient": "finance",
+  "reasoning": "The claim for Julia Nowak matches the calculated units, but the payroll row has data-quality flags: activity_outside_employment. No automatic reply is sent until a person confirms the source data. Calculated net is 1463.80 USD.",
+  "draft_message": "Hey team, just a heads up that Ticket T7 needs a Finance review for Julia Nowak before we send any replies to employees. There are some data-quality flags in the payroll row: activity_outside_employment. Please confirm the source data before we proceed with these figures. \n\nHere are the details:\n- Paid hours: 68\n- 6 hours fall outside employment ending 2026-10-20 and were not paid\n- Activity on file totals: 74 hours\n- Calculated gross: 1468.80 USD\n- Wise fee: 5.00 USD deducted from gross\n- Net: 1463.80 USD\n\nJust a reminder, this message is not an approval to change pay. Thanks!",
   "draft_source": "llm_tone"
 }

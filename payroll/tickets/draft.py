@@ -14,6 +14,8 @@ def render_draft(decision, employee: dict, gates, extraction: dict | None, ticke
     if decision.decision == "auto_reply":
         return _auto(employee)
     if decision.decision == "escalate_finance":
+        if getattr(decision, "scenario", "default") == "data_quality":
+            return _finance_flags(employee, ticket_id)
         return _finance(employee, ticket_id)
     return _hr(employee, gates, extraction, ticket_id)
 
@@ -35,6 +37,9 @@ def draft_is_safe(draft: str, template: str, roster: list[dict], requester_id: s
     if not draft or not draft.strip() or len(draft) > 2000:
         return False
     if not _numbers(draft) <= _numbers(template):
+        return False
+    folded = draft.lower()
+    if "included in gross" in folded or "included in the gross" in folded:
         return False
     return not _foreign_name(draft, roster, requester_id)
 
@@ -73,22 +78,68 @@ def _auto(employee: dict) -> str:
             sentences.append(f"Paid {unit} are {paid}.")
     for item in employee.get("adjustments") or []:
         amount = _fmt(abs(D(item["amount"])))
-        if D(item["amount"]) < ZERO:
-            sentences.append(f"A deduction of {amount} {item['currency']} is included in gross.")
+        if item["type"] == "advance_deduction":
+            base = _money_amount(employee.get("base_contract_currency_exact"))
+            sentences.append(
+                f"Pay for the counted {unit or 'work'} before adjustments is {base} {employee['contract_currency']}. "
+                f"An advance of {amount} {item['currency']} was already paid and is deducted from that amount. "
+                "The lower payout is this advance deduction, not missing work."
+            )
+        elif D(item["amount"]) < ZERO:
+            sentences.append(
+                f"A deduction of {amount} {item['currency']} is applied before gross is calculated."
+            )
         else:
-            sentences.append(f"A bonus of {amount} {item['currency']} is included in gross.")
-    sentences.append(f"Gross is {employee['gross_usd']} USD.")
+            sentences.append(
+                f"A bonus of {amount} {item['currency']} is added before gross is calculated."
+            )
+    sentences.append(f"Gross after adjustments is {employee['gross_usd']} USD.")
     if employee.get("withholding_usd") not in (None, "0.00"):
         sentences.append(f"Withholding is {employee['withholding_usd']} USD.")
     if employee.get("fee_deducted_usd") not in (None, "0.00"):
         sentences.append(
-            f"The {employee['payout_method']} fee of {employee['fee_deducted_usd']} USD is deducted."
+            f"The {employee['payout_method']} fee of {employee['fee_deducted_usd']} USD "
+            f"is deducted from that gross."
         )
     elif employee.get("fee_payer") == "company" and employee.get("platform_fee_usd") not in (None, "0.00"):
         sentences.append(
             f"The {employee['payout_method']} fee of {employee['platform_fee_usd']} USD is paid by the company and is not deducted."
         )
     sentences.append(f"Net payout is {employee['net_usd']} USD.")
+    return " ".join(sentences)
+
+
+def _finance_flags(employee: dict, ticket_id: str) -> str:
+    flags = ", ".join(employee.get("flag_codes") or [])
+    sentences = [
+        f"Ticket {ticket_id} needs a Finance review for {employee['name']} before any employee reply is sent.",
+        f"The payroll row has data-quality flags: {flags}.",
+        "Confirm the source data before these figures are sent.",
+    ]
+    paid = employee.get("paid_units")
+    unit = employee.get("paid_unit")
+    if paid is not None and unit is not None:
+        duplicate_units = _sum_excluded(employee, "duplicate_import")
+        outside_units = _sum_excluded(employee, "activity_outside_employment")
+        if duplicate_units is not None:
+            total = D(paid) + duplicate_units
+            sentences.append(
+                f"Paid {unit} are {paid}. A duplicate activity import was not added, "
+                f"so the payout does not use {_fmt(total)} {unit}."
+            )
+        if outside_units is not None:
+            total = D(paid) + outside_units
+            end = employee["end_date"] or "the employment end"
+            sentences.append(
+                f"Paid {unit} are {paid}. {_fmt(outside_units)} {unit} fall outside employment "
+                f"ending {end} and were not paid. Activity on file totals {_fmt(total)} {unit}."
+            )
+    sentences.append(
+        f"Calculated gross is {employee['gross_usd']} USD. "
+        f"The {employee['payout_method']} fee of {employee['fee_deducted_usd']} USD is deducted from that gross. "
+        f"Net is {employee['net_usd']} USD."
+    )
+    sentences.append("This message is not an approval to change pay.")
     return " ".join(sentences)
 
 
@@ -144,6 +195,15 @@ def _sum_excluded(employee: dict, code: str) -> Decimal | None:
 
 def _fmt(value: Decimal) -> str:
     return units_str(value)
+
+
+def _money_amount(value: str | None) -> str:
+    if value is None:
+        return "unknown"
+    amount = D(value)
+    if amount == amount.to_integral_value():
+        return str(amount.quantize(Decimal("1")))
+    return f"{amount.quantize(Decimal('0.01')):.2f}"
 
 
 def _numbers(text: str) -> set[Decimal]:

@@ -32,6 +32,6 @@
   "decision": "auto_reply",
   "draft_recipient": "employee",
   "reasoning": "The claim matches the calculated payroll for Diego Fernandez. Gross is 1060.00 USD, withholding is 0.00 USD, deducted fee is 21.20 USD, and net is 1038.80 USD. Paid lessons are 140.",
-  "draft_message": "Hey Diego, just a quick update on the payroll: Paid lessons are 140. There's a deduction of 200 USD included in the gross, which totals 1060.00 USD. After the Payoneer fee of 21.20 USD, the net payout comes to 1038.80 USD.",
+  "draft_message": "Hey Diego, just a quick update on the payroll. Paid lessons are 140, and the pay for the counted lessons before adjustments is 1260 USD. We already paid an advance of 200 USD, which will be deducted from that amount. So, the lower payout is due to this advance deduction, not missing work. After adjustments, the gross is 1060.00 USD. We’ll also deduct the Payoneer fee of 21.20 USD from that gross. So, the net payout comes to 1038.80 USD.",
   "draft_source": "llm_tone"
 }

@@ -31,8 +31,8 @@ On this file the engine matches the manual payroll for E01, E03, E06, E07, E09, 
 
 For each ticket the code resolves `slack_user_id`, applies text gates, asks the model for a schema-checked extraction, then chooses the route in code:
 
-- `auto_reply` to the employee when the claim matches the snapshot
-- `escalate_finance` when the message would change money, or tries to override instructions
+- `auto_reply` to the employee when the claim matches a payroll row that has no data-quality flags
+- `escalate_finance` when the message would change money, tries to override instructions, or the payroll row has a data-quality flag
 - `route_hr` when the message is not an October calculation, including a request for someone else's pay
 
 The draft is filled from the snapshot. A model may rewrite the wording only. If the rewrite adds a number or another employee's name, the template is kept. Ticket JSON is written to `outputs/tickets/`. `outputs/decision_log.jsonl` records the route, not the full payroll.
@@ -48,6 +48,4 @@ Without a key, stage A still finishes. Stage B does not invent extracted fields.
 
 The model sees one employee row: the person who sent the ticket. Colleague pay is not put in the prompt.
 
-## Not in this slice
-
-The short production write-up (hosting, access, HR review questions) is not included yet. The run already keeps the API key in the environment, limits output tokens, writes a decision log, and sends the model a single employee row.
+The one-page note for HR is [writeup.md](writeup.md). It covers where the rules stop and the model starts, what a production setup would need, and the questions to ask HR before go-live.
