@@ -2,7 +2,7 @@
 
 ## How it works
 
-Python calculates October pay, flags issues and reconciles HR’s sheet. The LLM extracts ticket details into a validated schema; code matches the Slack user, checks the claim against the payroll snapshot and selects the route.
+Python calculates October pay, flags issues and reconciles HR’s sheet. The LLM extracts ticket details from the message text into a validated schema and does not receive the payroll row. Code matches the Slack user, checks the claim against the payroll snapshot and selects the route.
 
 Matching questions on unflagged rows get an employee draft. Flagged calculation questions and pay changes go to Finance; payout-method changes and other non-calculation questions go to HR. Raw-text checks route attempted pay approvals to Finance and requests about another employee’s pay to HR. Figures come from the snapshot; code rejects rewrites that add numbers or another employee’s name.
 
@@ -18,7 +18,7 @@ Python handles testable financial rules. The LLM handles free text. n8n or Make 
 
 4. **Protect data.** Use role-based access, restricted storage and a secret manager. Send only necessary employee data to an LLM provider approved by Kodland.
 
-5. **Monitor and handle failures.** Keep operational logs (ticket ID, status, route, model and token limit) separate from a restricted audit trail (snapshot, rule version and approvals). Set access and retention rules, an overall LLM budget and alerts. Keep the 400-token response cap. If the LLM is unavailable, calculations continue and tickets needing extraction go to manual review. In production, raw-text security and privacy checks should bypass the LLM.
+5. **Monitor and handle failures.** Keep operational logs (ticket ID, status, route, model and token limit) separate from a restricted audit trail (snapshot, rule version and approvals). Set access and retention rules, an overall LLM budget and alerts. Keep the 400-token response cap. If the LLM is unavailable, calculations continue and tickets needing extraction go to manual review. Raw-text security and privacy checks bypass the LLM.
 
 ## HR validation
 
@@ -34,7 +34,7 @@ Compare calculations with confirmed closed-period results and resolve mismatches
 
 ## Scope and next steps
 
-The prototype covers the supplied synthetic October 2026 data, including calculations, flags, reconciliation and all seven tickets. It uses local files and generates drafts; live integrations and Slack delivery are outside scope. Raw-text checks run before extraction, but the current pipeline still calls the LLM when an API key is set. In production, I would bypass the model for these cases.
+The prototype covers the supplied synthetic October 2026 data, including calculations, flags, reconciliation and all seven tickets. It uses local files and generates drafts; live integrations and Slack delivery are outside scope. Attempted pay approvals and requests about another employee's pay are routed from the ticket text, and the model is not called.
 
 **Next steps:** validate rules with HR, select a pilot and success metrics, connect its data, then test in shadow mode before gradual rollout.
 

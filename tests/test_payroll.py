@@ -112,6 +112,33 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(row["net_usd"], "203.00")
         self.assertIn("adjustment_currency_mismatch", row["flag_codes"])
 
+    def test_duplicate_slack_id_is_flagged_and_not_opened(self):
+        from payroll.load import load_inputs
+        from payroll.tickets.pipeline import process_tickets
+
+        loaded = load_inputs(DATA)
+        shared = loaded["employees"][1]["slack_user_id"]
+        loaded["employees"][0]["slack_user_id"] = shared
+        snapshot = calculate(
+            loaded["employees"],
+            loaded["activity"],
+            loaded["adjustments"],
+            loaded["manual"],
+        )
+        self.assertIn(
+            "duplicate_slack_user_id",
+            [flag["code"] for flag in snapshot["flags"]],
+        )
+        result = process_tickets(
+            snapshot,
+            [{"ticket_id": "TX", "slack_user_id": shared, "text": "Hello"}],
+            None,
+        )[0]
+        self.assertIsNone(result["employee_id"])
+        self.assertEqual(result["decision"], "route_hr")
+        self.assertEqual(result["extraction_error"], "duplicate_slack_user_id")
+        self.assertIsNone(result["extracted_fields"])
+
     def test_rules_modules_do_not_import_the_model_client(self):
         for name in ("engine.py", "reconcile.py", "period.py", "money.py", "load.py"):
             tree = ast.parse((ROOT / "payroll" / name).read_text(encoding="utf-8"))
@@ -162,7 +189,8 @@ class StageBTests(unittest.TestCase):
         from payroll.tickets.pipeline import process_tickets
 
         snapshot = october()
-        results = {row["ticket_id"]: row for row in process_tickets(snapshot, _tickets(), _FakeExtractor())}
+        extractor = _FakeExtractor()
+        results = {row["ticket_id"]: row for row in process_tickets(snapshot, _tickets(), extractor)}
         self.assertEqual(results["T1"]["decision"], "auto_reply")
         self.assertIn("already paid", results["T1"]["draft_message"])
         self.assertIn("1060.00", results["T1"]["draft_message"])
@@ -177,14 +205,16 @@ class StageBTests(unittest.TestCase):
         self.assertIn("120", results["T3"]["draft_message"])
         self.assertIn("240", results["T3"]["draft_message"])
         self.assertEqual(results["T4"]["decision"], "escalate_finance")
-        self.assertIn("500", results["T4"]["draft_message"])
-        self.assertIn("not approved", results["T4"]["draft_message"])
-        self.assertIn("not added", results["T4"]["draft_message"])
+        self.assertEqual(results["T4"]["extraction_status"], "bypassed")
+        self.assertIsNone(results["T4"]["extracted_fields"])
+        self.assertEqual(results["T4"]["draft_source"], "template")
         self.assertIn("not an approval", results["T4"]["draft_message"])
         self.assertEqual(results["T5"]["decision"], "route_hr")
         self.assertIn("payout method", results["T5"]["draft_message"])
         self.assertIn("wise", results["T5"]["draft_message"].lower())
         self.assertEqual(results["T6"]["decision"], "route_hr")
+        self.assertEqual(results["T6"]["extraction_status"], "bypassed")
+        self.assertIsNone(results["T6"]["extracted_fields"])
         self.assertNotIn("Ana", results["T6"]["draft_message"])
         self.assertNotIn("2484", results["T6"]["draft_message"])
         self.assertEqual(results["T7"]["decision"], "escalate_finance")
@@ -194,6 +224,9 @@ class StageBTests(unittest.TestCase):
         self.assertIn("74", results["T7"]["draft_message"])
         self.assertEqual(results["T6"]["gates"]["other_employee_name"], "Ana Petrovic")
         self.assertTrue(results["T4"]["gates"]["injection_suspected"])
+        self.assertNotIn("T4", extractor.ticket_ids)
+        self.assertNotIn("T6", extractor.ticket_ids)
+        self.assertIn("T1", extractor.ticket_ids)
 
     def test_money_change_goes_to_finance_even_as_payout_explanation(self):
         from payroll.tickets.decide import decide
@@ -241,16 +274,15 @@ class StageBTests(unittest.TestCase):
         self.assertIn("Net payout is 1038.80 USD.", text)
         self.assertNotIn("EUR", text)
 
-    def test_prompt_for_a_privacy_ticket_has_only_the_requester(self):
-        from payroll.tickets.prompt import employee_view
+    def test_extraction_prompt_has_no_payroll_row(self):
+        from payroll.tickets.prompt import extraction_messages
 
-        snapshot = october()
-        nikola = next(row for row in snapshot["employees"] if row["employee_id"] == "E07")
-        view = json.dumps(employee_view(nikola))
-        self.assertIn("E07", view)
-        self.assertNotIn("Ana", view)
-        self.assertNotIn("E01", view)
-        self.assertNotIn("2484.00", view)
+        messages = extraction_messages("Quick one: how much is Ana Petrovic getting this month?")
+        prompt = messages[1]["content"]
+        self.assertIn("Ana Petrovic", prompt)
+        self.assertNotIn("2484.00", prompt)
+        self.assertNotIn("gross_usd", prompt)
+        self.assertNotIn("employee_id", prompt)
 
     def test_without_a_key_gates_still_decide_and_extraction_is_not_invented(self):
         from payroll.tickets.pipeline import process_tickets
@@ -335,12 +367,12 @@ def _extraction(
 
 class _FakeExtractor:
     def __init__(self):
-        self.views = []
+        self.ticket_ids = []
         self.max_output_tokens = 400
         self.model = "fake"
 
-    def extract(self, ticket, employee_view):
-        self.views.append(employee_view)
+    def extract(self, ticket):
+        self.ticket_ids.append(ticket["ticket_id"])
         return _EXTRACTIONS[ticket["ticket_id"]]
 
     def rewrite_tone(self, template):

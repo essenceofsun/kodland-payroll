@@ -48,8 +48,8 @@ class LlmClient:
             max_output_tokens=limit,
         )
 
-    def extract(self, ticket: dict, employee_view: dict) -> dict:
-        messages = extraction_messages(employee_view, ticket["text"])
+    def extract(self, ticket: dict) -> dict:
+        messages = extraction_messages(ticket["text"])
         return self._complete_json(messages)
 
     def rewrite_tone(self, template: str) -> str:

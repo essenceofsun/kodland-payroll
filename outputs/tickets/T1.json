@@ -12,7 +12,7 @@
   "extraction_error": null,
   "extracted_fields": {
     "category": "payout_explanation",
-    "claim_summary": "The employee claims their October payout is about $200 less than expected despite teaching 140 lessons.",
+    "claim_summary": "The October payout preview is about $200 less than expected despite teaching 140 lessons.",
     "hours_mentioned": [],
     "lessons_mentioned": [
       140
@@ -21,7 +21,7 @@
       {
         "value": 200,
         "currency": "USD",
-        "context": "expected payout discrepancy"
+        "context": "difference in expected payout"
       }
     ],
     "requests_money_change": false,

@@ -59,7 +59,7 @@ PAYROLL_MAX_OUTPUT_TOKENS=400
 
 `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `PAYROLL_MAX_OUTPUT_TOKENS` are optional.
 
-With a key, each ticket JSON has extracted fields, a decision, reasoning, and a draft. The model sees one employee row, not the whole payroll.
+With a key, each ticket that is not stopped by a text gate has extracted fields, a decision, reasoning, and a draft. The model sees only the ticket text, not a payroll row. If the text tries to approve pay or names another employee, extraction and tone rewrite are skipped: `extracted_fields` is empty and the draft is the template.
 
 Without a key, the payroll files are still written. Ticket text is not turned into invented fields. Without extraction, flagged payroll rows default to Finance review, even when a keyed run might have routed that question to HR. Injection and privacy gates are handled directly from the ticket text. The other tickets are saved with `extraction_status: skipped` and no decision.
 

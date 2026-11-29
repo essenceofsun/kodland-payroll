@@ -27,6 +27,30 @@ from payroll.period import (
 from payroll.reconcile import reconcile
 
 
+def _duplicate_slack_flags(employees: list[dict]) -> list[dict]:
+    grouped: dict[str, list[str]] = {}
+    for person in employees:
+        grouped.setdefault(person["slack_user_id"], []).append(person["employee_id"])
+    flags = []
+    for slack_user_id, employee_ids in grouped.items():
+        if len(employee_ids) < 2 or not slack_user_id:
+            continue
+        listed = ", ".join(sorted(employee_ids))
+        for employee_id in employee_ids:
+            flags.append(
+                {
+                    "code": "duplicate_slack_user_id",
+                    "employee_id": employee_id,
+                    "import_id": None,
+                    "reason": (
+                        f"Slack user id {slack_user_id} is shared by {listed}. "
+                        "No payroll row is opened for this id."
+                    ),
+                }
+            )
+    return flags
+
+
 def calculate(employees: list[dict], activity: list[dict], adjustments: list[dict], manual: list[dict]) -> dict:
     flags: list[dict] = []
     by_id = {person["employee_id"]: person for person in employees}
@@ -35,6 +59,7 @@ def calculate(employees: list[dict], activity: list[dict], adjustments: list[dic
     flags.extend(activity_flags)
     adjustment_flags, adjustments_by_employee = _prepare_adjustments(adjustments, by_id)
     flags.extend(adjustment_flags)
+    flags.extend(_duplicate_slack_flags(employees))
 
     rows = []
     for person in sorted(employees, key=lambda item: item["employee_id"]):

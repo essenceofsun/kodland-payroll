@@ -11,8 +11,8 @@
   "extraction_status": "ok",
   "extraction_error": null,
   "extracted_fields": {
-    "category": "hours_or_units",
-    "claim_summary": "The employee claims to have logged 74 hours in October but questions why the payout only covers part of that.",
+    "category": "payout_explanation",
+    "claim_summary": "The employee logged 74 hours in October but questions why the payout only covers part of that.",
     "hours_mentioned": [
       74
     ],

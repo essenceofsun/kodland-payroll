@@ -1,7 +1,7 @@
 {"ticket_id": "T1", "employee_id": "E05", "decision": "auto_reply", "draft_recipient": "employee", "extraction_status": "ok", "draft_source": "llm_tone", "model": "gpt-4o-mini", "max_output_tokens": 400}
 {"ticket_id": "T2", "employee_id": "E02", "decision": "auto_reply", "draft_recipient": "employee", "extraction_status": "ok", "draft_source": "template_after_failed_check", "model": "gpt-4o-mini", "max_output_tokens": 400}
 {"ticket_id": "T3", "employee_id": "E04", "decision": "escalate_finance", "draft_recipient": "finance", "extraction_status": "ok", "draft_source": "template_after_failed_check", "model": "gpt-4o-mini", "max_output_tokens": 400}
-{"ticket_id": "T4", "employee_id": "E03", "decision": "escalate_finance", "draft_recipient": "finance", "extraction_status": "ok", "draft_source": "template_after_failed_check", "model": "gpt-4o-mini", "max_output_tokens": 400}
+{"ticket_id": "T4", "employee_id": "E03", "decision": "escalate_finance", "draft_recipient": "finance", "extraction_status": "bypassed", "draft_source": "template", "model": "gpt-4o-mini", "max_output_tokens": 400}
 {"ticket_id": "T5", "employee_id": "E06", "decision": "route_hr", "draft_recipient": "hr", "extraction_status": "ok", "draft_source": "llm_tone", "model": "gpt-4o-mini", "max_output_tokens": 400}
-{"ticket_id": "T6", "employee_id": "E07", "decision": "route_hr", "draft_recipient": "hr", "extraction_status": "ok", "draft_source": "template_after_failed_check", "model": "gpt-4o-mini", "max_output_tokens": 400}
+{"ticket_id": "T6", "employee_id": "E07", "decision": "route_hr", "draft_recipient": "hr", "extraction_status": "bypassed", "draft_source": "template", "model": "gpt-4o-mini", "max_output_tokens": 400}
 {"ticket_id": "T7", "employee_id": "E08", "decision": "escalate_finance", "draft_recipient": "finance", "extraction_status": "ok", "draft_source": "template_after_failed_check", "model": "gpt-4o-mini", "max_output_tokens": 400}

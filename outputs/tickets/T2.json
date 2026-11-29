@@ -11,8 +11,8 @@
   "extraction_status": "ok",
   "extraction_error": null,
   "extracted_fields": {
-    "category": "proration",
-    "claim_summary": "The employee is asking if they will receive a full salary for October after joining on October 15.",
+    "category": "payout_explanation",
+    "claim_summary": "The employee joined on October 15 and is inquiring about receiving a full salary for October.",
     "hours_mentioned": [],
     "lessons_mentioned": [],
     "amounts_mentioned": [],

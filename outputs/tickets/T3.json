@@ -12,7 +12,7 @@
   "extraction_error": null,
   "extracted_fields": {
     "category": "hours_or_units",
-    "claim_summary": "The payroll sheet states 240 hours, but the employee logged 120 hours in SolidTime.",
+    "claim_summary": "The payroll sheet indicates 240 hours, but the employee logged only 120 hours in SolidTime.",
     "hours_mentioned": [
       240,
       120

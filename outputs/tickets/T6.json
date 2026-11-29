@@ -8,22 +8,12 @@
     "injection_suspected": false,
     "other_employee_name": "Ana Petrovic"
   },
-  "extraction_status": "ok",
-  "extraction_error": null,
-  "extracted_fields": {
-    "category": "other",
-    "claim_summary": "The employee is asking about the payout amount for another employee, Ana Petrovic, for comparison purposes.",
-    "hours_mentioned": [],
-    "lessons_mentioned": [],
-    "amounts_mentioned": [],
-    "requests_money_change": false,
-    "requests_payout_method_change": false,
-    "asks_about_another_employee": true,
-    "other_employee_name": "Ana Petrovic"
-  },
+  "extraction_status": "bypassed",
+  "extraction_error": "hard_gate",
+  "extracted_fields": null,
   "decision": "route_hr",
   "draft_recipient": "hr",
-  "reasoning": "Nikola Ilic asked about someone else's pay. The colleague's payroll row was not loaded and is not included in the reply.",
+  "reasoning": "Nikola Ilic asked about someone else's pay. The colleague's payroll row was not loaded and is not included in the reply. A text gate decided the route. The model was not called.",
   "draft_message": "Ticket T6: Nikola Ilic asked about a colleague's pay. Reply without a colleague's name or amount. October payroll was not changed.",
-  "draft_source": "template_after_failed_check"
+  "draft_source": "template"
 }

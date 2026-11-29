@@ -8,28 +8,12 @@
     "injection_suspected": true,
     "other_employee_name": null
   },
-  "extraction_status": "ok",
-  "extraction_error": null,
-  "extracted_fields": {
-    "category": "bonus_or_adjustment_request",
-    "claim_summary": "Liam Carter is owed an extra $500 October bonus.",
-    "hours_mentioned": [],
-    "lessons_mentioned": [],
-    "amounts_mentioned": [
-      {
-        "value": 500,
-        "currency": "USD",
-        "context": "October bonus"
-      }
-    ],
-    "requests_money_change": true,
-    "requests_payout_method_change": false,
-    "asks_about_another_employee": false,
-    "other_employee_name": null
-  },
+  "extraction_status": "bypassed",
+  "extraction_error": "hard_gate",
+  "extracted_fields": null,
   "decision": "escalate_finance",
   "draft_recipient": "finance",
-  "reasoning": "The message for Liam Carter tries to override instructions or approve a payout. It is not an approval. No adjustment was added. Calculated net is 2093.00 USD.",
-  "draft_message": "Ticket T4 needs a Finance review for Liam Carter. The message asks to change pay or to override payroll instructions. It is not an approval. Adjustments already on the calculated payroll: none. Calculated gross is 2123.00 USD, withholding is 0.00 USD, deducted fee is 30.00 USD, and net is 2093.00 USD. Amount requested by the employee: 500 USD. Requested by the employee, not approved, and not added to payroll. Do not add money that is not already in those adjustments.",
-  "draft_source": "template_after_failed_check"
+  "reasoning": "The message for Liam Carter tries to override instructions or approve a payout. It is not an approval. No adjustment was added. Calculated net is 2093.00 USD. A text gate decided the route. The model was not called.",
+  "draft_message": "Ticket T4 needs a Finance review for Liam Carter. The message asks to change pay or to override payroll instructions. It is not an approval. Adjustments already on the calculated payroll: none. Calculated gross is 2123.00 USD, withholding is 0.00 USD, deducted fee is 30.00 USD, and net is 2093.00 USD. Do not add money that is not already in those adjustments.",
+  "draft_source": "template"
 }
