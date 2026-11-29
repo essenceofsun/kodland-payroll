@@ -1,31 +1,49 @@
-# How October payroll answers are produced
+# Payroll automation: prototype and production plan
 
-One run does two steps. First, fixed rules calculate October pay and compare it with HR's manual sheet. Second, each Slack question is checked against that saved result. The model never calculates money.
+## How it works
 
-The rules own the salary formula, the 22 working days, FX, withholding, platform fees, and the route. A duplicate time import is counted once and flagged. Hours after an end date are not paid and are flagged. An advance is deducted before gross. The model only reads the employee's own words into a fixed form (category, claim, hours, lessons, amounts) and may rephrase a draft. If that rephrase adds a number or another person's name, the original draft is kept. A message that tries to approve a bonus, or that asks for a colleague's pay, is stopped before the draft can follow it.
+Python applies the October rules, calculates pay, flags issues and reconciles results with HR’s sheet. The LLM extracts ticket details into a validated schema. Code checks claims against the employee’s payroll snapshot and selects the route.
 
-An automatic reply draft is generated only when the claim matches the calculation and the employee's payroll row has no data-quality flags. No messages are sent to Slack in this exercise. If the row was flagged, Finance reviews it before anyone replies. A request to change the payout method goes to HR. A request to change the amount goes to Finance even when it is phrased as a payout question. A mentioned amount counts only after its currency is converted to USD with the October rates. Nothing in the ticket text can add money. The model may rephrase a greeting, but sentences that state amounts, deductions, or the net payout stay as written.
+Matching questions on unflagged rows get an employee reply draft. Flagged calculation questions and pay changes go to Finance. Payout-method changes and other non-calculation questions go to HR. Hard-coded checks route attempted pay approvals to Finance and requests about another employee’s pay to HR. Financial figures come from the snapshot; the LLM only rewrites non-financial wording.
 
-## Taking this to Kodland
+Python handles calculations and routing because they need clear, testable rules. The LLM interprets free text. n8n or Make can connect the workflow to other systems.
 
-Netlify can host the internal page, with login restricted to Compensation and Benefits and Finance. That page is only the interface. The Python calculation and access to payroll data run on a closed backend or worker. Payroll rules do not run in the browser. The payroll files stay in a private store. The page reads a snapshot for the open period. It does not give the model the whole sheet. Each prompt contains one employee, the person who asked.
+## Taking it to production
 
-Names, pay, and Slack ids are personal data. Keep them in the private store, not in the page's public bundle. The model key lives in the host's secret store, the same way `.env` stays off GitHub. The decision log records the route, the employee id, and the model name. It does not store the key or the full payroll. Cap each reply (`PAYROLL_MAX_OUTPUT_TOKENS`, now 400) and stop the job for a period if the call count or cost passes a limit agreed with Finance.
+1. **Map the process.** Identify data sources, owners and repetitive manual work. Check whether the Analytics pipelines for Sales and Teachers could support the new workflow.
 
-## Checking it with HR before go-live
+2. **Set up data and backend.** Use a private Python backend with a Netlify UI, or a single internal service. Start with read-only access. Save each payroll run as a versioned snapshot. Link drafts to the snapshot used and hold affected drafts for review when corrected data changes the figures.
 
-Sit with HR on the October file. Walk the four rows that differ from the manual sheet, then the seven tickets, and ask HR to mark each reply "send", "edit", or "do not send". Do not turn on automatic sending until HR accepts the flagged cases.
+3. **Connect the workflow.** n8n or Make can trigger the backend when new data arrives and deliver drafts to private HR or Finance queues. They can also remind teams about pending tickets. Python remains responsible for calculations and routing.
 
-Questions to settle first:
+4. **Protect data.** Use role-based access, restricted payroll storage and a secret manager. Send only necessary employee data to an LLM provider approved by Kodland.
 
-1. Which public holidays should come out of the 22 working days, and who updates that calendar?
-2. When the same time import arrives twice, do we always pay one copy, or hold the person until HR confirms?
-3. Is an advance always deducted in the currency on the adjustment file, and should the employee see the pre-advance amount?
-4. Which flagged rows may still get an automatic explanation, and which must wait for Finance?
-5. Can hours logged after a leaving date ever be paid, or are they always excluded?
+5. **Monitor and handle failures.** Keep operational logs separate from a restricted audit trail of snapshots, rule versions and approvals. Set retention rules, an overall LLM budget and cost alerts. The prototype has a 400-token per-call limit. If the model is unavailable, calculations continue and tickets needing extraction go to manual review. Hard-gated tickets should bypass the LLM.
 
-This exercise does not post to Slack, does not read a live Google Sheet, and encodes only the October 2026 rules. Those are the next steps after HR answers the questions above.
+## HR validation
 
-## How the code was written
+Compare calculations with closed payroll periods. Have HR mark drafts “send”, “edit” or “do not send”, then run one full cycle in shadow mode without employee messages. After sign-off, enable automatic replies only for matching questions on unflagged rows. Keep exceptions with HR or Finance.
 
-I used Cursor as an AI coding assistant to develop and refine the implementation, tests, and documentation. I reviewed the generated changes against the assignment rules and sample cases. Payroll amounts are calculated deterministically in Python, and routing decisions are made by code using validated extraction results and hard-coded rules. Automated tests cover the calculation and routing logic. The LLM does not calculate pay or make final routing decisions.
+Track calculation accuracy, routing quality, draft acceptance and manual hours saved.
+
+**Questions for HR:**
+
+1. Could you walk me through a typical payroll cycle and the tools involved?
+2. Which steps create the most repetitive work, manual checks or back-and-forth?
+3. Where does payroll data come from, and who owns each source?
+4. Which cases can be automated, and which need HR or Finance approval?
+5. What would make the first pilot successful?
+
+## Scope and next steps
+
+The prototype covers the supplied synthetic October 2026 data, including calculations, flags, reconciliation and all seven tickets. It uses local files and generates reply drafts, with no live integrations or Slack delivery.
+
+One improvement remains: hard-gated tickets still trigger LLM extraction even when code can determine their route. I would bypass the model for these cases in production.
+
+**Next steps:**
+1. Validate rules and exceptions with HR.
+2. Select a pilot and agree on success metrics.
+3. Connect the required data sources.
+4. Run in shadow mode, then roll out gradually.
+
+I used Cursor to develop the code, tests and documentation, then reviewed the results against the assignment. Tests cover calculations, reconciliation and routing.
