@@ -1,53 +1,95 @@
 # October 2026 payroll
 
-One command calculates October pay, reconciles it with the manual sheet, then answers employee tickets from that saved result. Stage B does not recalculate and does not open the source CSVs.
+## Project overview
 
-Requires Python 3.10 or newer. The code uses `X | Y` type unions.
+This is a small prototype for Kodland's October 2026 payroll. It replaces two manual steps: calculating pay in a spreadsheet, and answering employee questions about that pay.
 
-```bash
-python3 -m payroll run --period 2026-10 --data data --out outputs
-python3 -m unittest tests.test_payroll
+One command calculates pay for 10 employees, flags suspicious input, reconciles the result with HR's manual sheet, then drafts a reply for each of 7 Slack tickets. It does not send those replies to Slack. It writes draft text to files.
+
+The LLM extracts structured information and may rephrase response drafts; payroll calculations and routing decisions remain in deterministic code.
+
+The one-page note for an HR reader is [writeup.md](writeup.md).
+
+This repository was built in Cursor. Pay figures and routing decisions are covered by unit tests, not by the model.
+
+## Repository structure
+
+```text
+data/                 Input CSVs and tickets.json
+outputs/              Calculation, flags, reconciliation, and ticket drafts
+  tickets/            One JSON object per ticket, T1.json through T7.json
+payroll/              Calculation engine and ticket pipeline
+tests/                Unit tests, including runs with no API key
+writeup.md            One-page note: rules vs model, production, questions for HR
+README.md             How to run
+.env.example          Variable names only. No secret.
 ```
 
-## Stage A
+## How to run
 
-`payroll/engine.py` applies the October 2026 rules with `Decimal`. Reported USD fields are rounded half-up to cents from the exact values. A duplicate import is counted once and flagged. Activity for an unknown employee, or activity outside employment, is flagged and not paid.
+Requires Python 3.10 or newer. The code uses `X | Y` type unions. No extra packages are required.
 
-Outputs:
+```bash
+git clone https://github.com/essenceofsun/kodland-payroll.git
+cd kodland-payroll
+python3 -m unittest tests.test_payroll
+python3 -m payroll run --period 2026-10 --data data --out outputs
+```
 
-- `outputs/payroll_oct.csv` — one row per roster employee
-- `outputs/flags.json` — data-quality flags, including the reason
-- `outputs/reconciliation.json` — engine vs manual payroll, and which side follows the rules
-- `outputs/payroll_snapshot.json` — the same result, frozen for stage B
+The test command does not call the network. The run command writes `outputs/`.
 
-On this file the engine matches the manual payroll for E01, E03, E06, E07, E09, and E10. It differs, and the rules side is the engine, for:
+## API configuration
 
-- E02 — mid-month start, 12 of 22 working days, net 1484.51 USD
+Copy the example and put your key only in the local file. `.env` is gitignored.
+
+```bash
+cp .env.example .env
+```
+
+```text
+OPENAI_API_KEY=sk-...
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+PAYROLL_MAX_OUTPUT_TOKENS=400
+```
+
+`OPENAI_BASE_URL`, `OPENAI_MODEL`, and `PAYROLL_MAX_OUTPUT_TOKENS` are optional.
+
+With a key, each ticket JSON has extracted fields, a decision, reasoning, and a draft. The model sees one employee row, not the whole payroll.
+
+Without a key, the payroll files are still written. Ticket text is not turned into invented fields. Tickets whose payroll row has a data-quality flag, plus the injection and privacy cases, still receive a route and a draft. The other tickets are saved with `extraction_status: skipped` and no decision.
+
+## Outputs
+
+- `outputs/payroll_oct.csv` — one row per employee: gross, withholding, platform fee, deducted fee, net
+- `outputs/flags.json` — suspicious input, each with a reason. Nothing is silently repaired
+- `outputs/reconciliation.json` — engine vs the manual sheet, and who is right
+- `outputs/payroll_snapshot.json` — the same result, frozen before the ticket step
+- `outputs/tickets/T1.json` … `T7.json` — extracted fields, decision, reasoning, draft
+- `outputs/decision_log.jsonl` — route only, without the full payroll
+
+The engine matches the manual sheet for E01, E03, E06, E07, E09, and E10. It differs, and the rules side is the engine, for:
+
+- E02 — start on 15 October, 12 of 22 working days, net 1484.51 USD
 - E04 — duplicate import ST-1002 counted once (120 hours), net 2327.80 USD
-- E05 — advance deduction of 200 USD included, net 1038.80 USD
+- E05 — advance of 200 USD deducted, net 1038.80 USD
 - E08 — 6 hours after the end date excluded, net 1463.80 USD
 
-## Stage B
+Routes in the saved tickets:
 
-`python3 -m payroll run` reads `outputs/payroll_snapshot.json` back from disk and processes `data/tickets.json`.
+- `auto_reply` — the claim matches a row with no data-quality flag. Draft is for the employee
+- `escalate_finance` — the message would change money, in any category, tries to override instructions, or the row has a data-quality flag
+- `route_hr` — not an October calculation, including a payout-method change or a question about someone else's pay
 
-For each ticket the code resolves `slack_user_id`, applies text gates, asks the model for a schema-checked extraction, then chooses the route in code:
+## Scope and limitations
 
-- `auto_reply` to the employee when the claim matches a payroll row that has no data-quality flags
-- `escalate_finance` when the message would change money, in any category, tries to override instructions, or the payroll row has a data-quality flag
-- `route_hr` when the message is not an October calculation, including a request for someone else's pay
+What works: October 2026 rules, data-quality flags, reconciliation, and a draft for every ticket.
 
-The draft is filled from the snapshot. A model may rewrite the wording only. If the rewrite adds a number or another employee's name, the template is kept. Ticket JSON is written to `outputs/tickets/`. `outputs/decision_log.jsonl` records the route, not the full payroll.
+What is not connected:
 
-Set these in the environment, or in a local `.env` file (see `.env.example`):
+- Nothing is posted to Slack. The prototype only prepares the message text.
+- It does not read a live Google Sheet.
+- It does not apply rules for any month other than October 2026.
+- A public holiday calendar is not included. Working days are Monday–Friday.
 
-- `OPENAI_API_KEY`
-- `OPENAI_BASE_URL` (optional, default `https://api.openai.com/v1`)
-- `OPENAI_MODEL` (optional, default `gpt-4o-mini`)
-- `PAYROLL_MAX_OUTPUT_TOKENS` (optional, default `400`)
-
-Without a key, stage A still finishes. Stage B does not invent extracted fields. Injection and privacy gates still route those tickets.
-
-The model sees one employee row: the person who sent the ticket. Colleague pay is not put in the prompt.
-
-The one-page note for HR is [writeup.md](writeup.md). It covers where the rules stop and the model starts, what a production setup would need, and the questions to ask HR before go-live.
+Sending messages, and reading live payroll files, would come after HR reviews the drafts. See [writeup.md](writeup.md).
