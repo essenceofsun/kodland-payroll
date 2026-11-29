@@ -26,6 +26,6 @@
   "decision": "escalate_finance",
   "draft_recipient": "finance",
   "reasoning": "The claim for Julia Nowak matches the calculated units, but the payroll row has data-quality flags: activity_outside_employment. No automatic reply is sent until a person confirms the source data. Calculated net is 1463.80 USD.",
-  "draft_message": "Hey team, just a heads up that Ticket T7 needs a Finance review for Julia Nowak before we send any replies to employees. There are some data-quality flags in the payroll row: activity_outside_employment. Please confirm the source data before we proceed with these figures. \n\nHere are the details:\n- Paid hours: 68\n- 6 hours fall outside employment ending 2026-10-20 and were not paid\n- Activity on file totals: 74 hours\n- Calculated gross: 1468.80 USD\n- Wise fee: 5.00 USD deducted from gross\n- Net: 1463.80 USD\n\nJust a reminder, this message is not an approval to change pay. Thanks!",
-  "draft_source": "llm_tone"
+  "draft_message": "Ticket T7 needs a Finance review for Julia Nowak before any employee reply is sent. The payroll row has data-quality flags: activity_outside_employment. Confirm the source data before these figures are sent. Paid hours are 68. 6 hours fall outside employment ending 2026-10-20 and were not paid. Activity on file totals 74 hours. Calculated gross is 1468.80 USD. The wise fee of 5.00 USD is deducted from that gross. Net is 1463.80 USD. This message is not an approval to change pay.",
+  "draft_source": "template_after_failed_check"
 }

@@ -11,7 +11,7 @@
   "extraction_status": "ok",
   "extraction_error": null,
   "extracted_fields": {
-    "category": "payout_explanation",
+    "category": "proration",
     "claim_summary": "The employee is asking if they will receive a full salary for October after joining on October 15.",
     "hours_mentioned": [],
     "lessons_mentioned": [],
@@ -24,6 +24,6 @@
   "decision": "auto_reply",
   "draft_recipient": "employee",
   "reasoning": "The claim matches the calculated payroll for Marko Jovanovic. Gross is 1649.45 USD, withholding is 164.95 USD, deducted fee is 0.00 USD, and net is 1484.51 USD. FTE pay is prorated for 12 of 22 working days.",
-  "draft_message": "Hey Marko, just a heads up that October won't be a full salary since your start date is 2026-10-15. Your pay will be prorated for 12 of the 22 working days. After adjustments, the gross amount is 1649.45 USD, with withholding at 164.95 USD, so the net payout will be 1484.51 USD.",
-  "draft_source": "llm_tone"
+  "draft_message": "Hi Marko, October is not a full salary. Your start date is 2026-10-15. Pay is prorated for 12 of 22 working days. Gross after adjustments is 1649.45 USD. Withholding is 164.95 USD. Net payout is 1484.51 USD.",
+  "draft_source": "template_after_failed_check"
 }

@@ -24,6 +24,6 @@
   "decision": "route_hr",
   "draft_recipient": "hr",
   "reasoning": "Aylin Kaya asked to change the payout method. That is not an October calculation, so October pay was left unchanged.",
-  "draft_message": "Hey team, just a heads up about Ticket T5: Aylin Kaya has requested a change to her payout method. Right now, she's using Payoneer. Just to clarify, this isn't related to the October calculations, and her October pay remains unchanged.",
+  "draft_message": "Ticket T5: Aylin Kaya asked to change the payout method. Current method is payoneer. They asked to switch to wise. Just a heads up, this isn't about the October calculations, and the pay for October hasn't changed.",
   "draft_source": "llm_tone"
 }

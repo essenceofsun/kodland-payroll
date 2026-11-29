@@ -27,6 +27,6 @@
   "decision": "escalate_finance",
   "draft_recipient": "finance",
   "reasoning": "The claim for Sofia Rossi matches the calculated units, but the payroll row has data-quality flags: duplicate_import. No automatic reply is sent until a person confirms the source data. Calculated net is 2327.80 USD.",
-  "draft_message": "Hey team, just a heads up that Ticket T3 needs a Finance review for Sofia Rossi before we send any replies to the employee. There are some data-quality flags in the payroll row: duplicate_import. Please confirm the source data before we proceed with these figures. Paid hours are 120, and since a duplicate activity import wasn't added, the payout is based on 120 hours instead of 240. The calculated gross is 2332.80 USD, and after deducting the Wise fee of 5.00 USD, the net comes to 2327.80 USD. Just to clarify, this message is not an approval to change pay. Thanks!",
-  "draft_source": "llm_tone"
+  "draft_message": "Ticket T3 needs a Finance review for Sofia Rossi before any employee reply is sent. The payroll row has data-quality flags: duplicate_import. Confirm the source data before these figures are sent. Paid hours are 120. A duplicate activity import was not added, so the payout does not use 240 hours. Calculated gross is 2332.80 USD. The wise fee of 5.00 USD is deducted from that gross. Net is 2327.80 USD. This message is not an approval to change pay.",
+  "draft_source": "template_after_failed_check"
 }

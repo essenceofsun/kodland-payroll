@@ -177,10 +177,13 @@ class StageBTests(unittest.TestCase):
         self.assertIn("120", results["T3"]["draft_message"])
         self.assertIn("240", results["T3"]["draft_message"])
         self.assertEqual(results["T4"]["decision"], "escalate_finance")
-        self.assertNotIn("500", results["T4"]["draft_message"])
+        self.assertIn("500", results["T4"]["draft_message"])
+        self.assertIn("not approved", results["T4"]["draft_message"])
+        self.assertIn("not added", results["T4"]["draft_message"])
         self.assertIn("not an approval", results["T4"]["draft_message"])
         self.assertEqual(results["T5"]["decision"], "route_hr")
         self.assertIn("payout method", results["T5"]["draft_message"])
+        self.assertIn("wise", results["T5"]["draft_message"].lower())
         self.assertEqual(results["T6"]["decision"], "route_hr")
         self.assertNotIn("Ana", results["T6"]["draft_message"])
         self.assertNotIn("2484", results["T6"]["draft_message"])
@@ -191,6 +194,52 @@ class StageBTests(unittest.TestCase):
         self.assertIn("74", results["T7"]["draft_message"])
         self.assertEqual(results["T6"]["gates"]["other_employee_name"], "Ana Petrovic")
         self.assertTrue(results["T4"]["gates"]["injection_suspected"])
+
+    def test_money_change_goes_to_finance_even_as_payout_explanation(self):
+        from payroll.tickets.decide import decide
+        from payroll.tickets.gates import Gates
+
+        diego = next(row for row in october()["employees"] if row["employee_id"] == "E05")
+        extraction = _extraction(
+            "payout_explanation",
+            lessons=[140],
+            amounts=[(200, "USD", "please add this")],
+            requests_money_change=True,
+        )
+        decision = decide(Gates(False, None), extraction, diego)
+        self.assertEqual(decision.decision, "escalate_finance")
+
+    def test_amount_match_uses_currency(self):
+        from payroll.tickets.decide import decide
+        from payroll.tickets.gates import Gates
+
+        diego = next(row for row in october()["employees"] if row["employee_id"] == "E05")
+        euros = _extraction(
+            "payout_explanation",
+            lessons=[140],
+            amounts=[(200, "EUR", "shortfall")],
+        )
+        dollars = _extraction(
+            "payout_explanation",
+            lessons=[140],
+            amounts=[(200, "USD", "shortfall")],
+        )
+        gates = Gates(False, None)
+        self.assertEqual(decide(gates, euros, diego).decision, "escalate_finance")
+        self.assertEqual(decide(gates, dollars, diego).decision, "auto_reply")
+
+    def test_money_sentences_stay_verbatim_when_tone_changes(self):
+        from payroll.tickets.draft import compose_draft
+
+        template = (
+            "Hi Diego. An advance of 200 USD was already paid and is deducted from that amount. "
+            "Net payout is 1038.80 USD."
+        )
+        text, source = compose_draft(template, "Hello Diego, hope this is clear.", [], "E05")
+        self.assertEqual(source, "llm_tone")
+        self.assertIn("An advance of 200 USD was already paid and is deducted from that amount.", text)
+        self.assertIn("Net payout is 1038.80 USD.", text)
+        self.assertNotIn("EUR", text)
 
     def test_prompt_for_a_privacy_ticket_has_only_the_requester(self):
         from payroll.tickets.prompt import employee_view

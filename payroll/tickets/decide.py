@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from payroll.money import ZERO, D
+from payroll.period import FX
 
 AUTO_CATEGORIES = {"payout_explanation", "hours_or_units", "proration"}
 AMOUNT_TOLERANCE = Decimal("1")
@@ -65,9 +66,7 @@ def decide(gates, extraction: dict | None, employee: dict) -> Decision:
                 "That is not an October calculation, so October pay was left unchanged."
             ),
         )
-    if category == "bonus_or_adjustment_request" or (
-        extraction["requests_money_change"] and category not in AUTO_CATEGORIES
-    ):
+    if extraction["requests_money_change"] or category == "bonus_or_adjustment_request":
         return Decision(
             "escalate_finance",
             "finance",
@@ -157,24 +156,34 @@ def _units_fit(mentioned: list, employee: dict, unit: str) -> bool:
 
 
 def _amounts_fit(amounts: list, employee: dict) -> bool:
+    """Match a mentioned amount only after converting its currency to USD."""
     if not amounts:
         return True
-    allowed = _allowed_amounts(employee)
-    if not allowed:
+    allowed_usd = _allowed_usd_amounts(employee)
+    if not allowed_usd:
         return False
     for item in amounts:
-        value = abs(D(str(item["value"])))
-        if not any(abs(value - candidate) <= AMOUNT_TOLERANCE for candidate in allowed):
+        usd_value = _mentioned_usd(item)
+        if usd_value is None:
+            return False
+        if not any(abs(usd_value - candidate) <= AMOUNT_TOLERANCE for candidate in allowed_usd):
             return False
     return True
 
 
-def _allowed_amounts(employee: dict) -> list[Decimal]:
+def _mentioned_usd(item: dict) -> Decimal | None:
+    currency = str(item.get("currency") or "").strip().upper()
+    rate = FX.get(currency)
+    if rate is None:
+        return None
+    return abs(D(str(item["value"]))) * rate
+
+
+def _allowed_usd_amounts(employee: dict) -> list[Decimal]:
     allowed = []
     for field in ("gross_usd", "withholding_usd", "platform_fee_usd", "fee_deducted_usd", "net_usd"):
         if employee.get(field) is not None:
-            allowed.append(D(employee[field]))
+            allowed.append(abs(D(employee[field])))
     for item in employee.get("adjustments") or []:
-        allowed.append(abs(D(item["amount"])))
         allowed.append(abs(D(item["amount_usd_exact"])))
     return allowed

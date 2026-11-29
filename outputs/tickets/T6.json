@@ -24,6 +24,6 @@
   "decision": "route_hr",
   "draft_recipient": "hr",
   "reasoning": "Nikola Ilic asked about someone else's pay. The colleague's payroll row was not loaded and is not included in the reply.",
-  "draft_message": "Hey team, just a heads up that Nikola Ilic inquired about a colleague's pay. Please remember to respond without mentioning any names or amounts. Also, just to clarify, October payroll remains unchanged. Thanks!",
-  "draft_source": "llm_tone"
+  "draft_message": "Ticket T6: Nikola Ilic asked about a colleague's pay. Reply without a colleague's name or amount. October payroll was not changed.",
+  "draft_source": "template_after_failed_check"
 }

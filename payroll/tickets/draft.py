@@ -10,14 +10,61 @@ from payroll.money import ZERO, D, units_str
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 
 
-def render_draft(decision, employee: dict, gates, extraction: dict | None, ticket_id: str) -> str:
+def render_draft(
+    decision,
+    employee: dict,
+    gates,
+    extraction: dict | None,
+    ticket_id: str,
+    ticket_text: str = "",
+) -> str:
     if decision.decision == "auto_reply":
         return _auto(employee)
     if decision.decision == "escalate_finance":
         if getattr(decision, "scenario", "default") == "data_quality":
             return _finance_flags(employee, ticket_id)
-        return _finance(employee, ticket_id)
-    return _hr(employee, gates, extraction, ticket_id)
+        return _finance(employee, ticket_id, extraction)
+    return _hr(employee, gates, extraction, ticket_id, ticket_text)
+
+
+def split_tone_and_money(template: str) -> tuple[str, list[str]]:
+    """Keep sentences about amounts and payout figures out of the tone rewrite."""
+    tone = []
+    money = []
+    for sentence in _sentences(template):
+        if _is_money_sentence(sentence):
+            money.append(sentence)
+        else:
+            tone.append(sentence)
+    return " ".join(tone), money
+
+
+def compose_draft(
+    template: str,
+    rewritten_tone: str | None,
+    roster: list[dict],
+    requester_id: str,
+) -> tuple[str, str]:
+    sentences = _sentences(template)
+    if not rewritten_tone:
+        return template, "template"
+    tone_indexes = [index for index, sentence in enumerate(sentences) if not _is_money_sentence(sentence)]
+    if not tone_indexes:
+        return template, "template"
+    tone = " ".join(sentences[index] for index in tone_indexes)
+    if not draft_is_safe(rewritten_tone, tone, roster, requester_id):
+        return template, "template_after_failed_check"
+    rewritten_sentences = _sentences(rewritten_tone)
+    if len(rewritten_sentences) != len(tone_indexes):
+        if len(tone_indexes) != 1:
+            return template, "template_after_failed_check"
+        rewritten_sentences = [rewritten_tone.strip()]
+    updated = list(sentences)
+    for index, new_sentence in zip(tone_indexes, rewritten_sentences):
+        if not draft_is_safe(new_sentence, sentences[index], roster, requester_id):
+            return template, "template_after_failed_check"
+        updated[index] = new_sentence
+    return " ".join(updated), "llm_tone"
 
 
 def finalize_draft(
@@ -143,7 +190,7 @@ def _finance_flags(employee: dict, ticket_id: str) -> str:
     return " ".join(sentences)
 
 
-def _finance(employee: dict, ticket_id: str) -> str:
+def _finance(employee: dict, ticket_id: str, extraction: dict | None) -> str:
     if employee.get("adjustments"):
         described = ", ".join(
             f"{item['type']} {_fmt(abs(D(item['amount'])))} {item['currency']}"
@@ -157,11 +204,27 @@ def _finance(employee: dict, ticket_id: str) -> str:
         f"Adjustments already on the calculated payroll: {described}. "
         f"Calculated gross is {employee['gross_usd']} USD, withholding is {employee['withholding_usd']} USD, "
         f"deducted fee is {employee['fee_deducted_usd']} USD, and net is {employee['net_usd']} USD. "
+        f"{_requested_amount_note(extraction)}"
         "Do not add money that is not already in those adjustments."
     )
 
 
-def _hr(employee: dict, gates, extraction: dict | None, ticket_id: str) -> str:
+def _requested_amount_note(extraction: dict | None) -> str:
+    if not extraction:
+        return ""
+    bits = []
+    for item in extraction.get("amounts_mentioned") or []:
+        currency = str(item.get("currency") or "").strip() or "USD"
+        bits.append(f"{item['value']} {currency}")
+    if not bits:
+        return ""
+    return (
+        "Amount requested by the employee: " + ", ".join(bits) + ". "
+        "Requested by the employee, not approved, and not added to payroll. "
+    )
+
+
+def _hr(employee: dict, gates, extraction: dict | None, ticket_id: str, ticket_text: str = "") -> str:
     name = employee["name"]
     asks_other = bool(gates.other_employee_name) or bool(
         extraction and (extraction.get("asks_about_another_employee") or extraction.get("category") == "other_employee_data")
@@ -175,9 +238,11 @@ def _hr(employee: dict, gates, extraction: dict | None, ticket_id: str) -> str:
             "Reply without a colleague's name or amount. October payroll was not changed."
         )
     if asks_method:
+        requested = _requested_payout_method(ticket_text, employee["payout_method"])
+        target = f" They asked to switch to {requested}." if requested else ""
         return (
             f"Ticket {ticket_id}: {name} asked to change the payout method. "
-            f"Current method is {employee['payout_method']}. "
+            f"Current method is {employee['payout_method']}.{target} "
             "This is not an October calculation question, and October pay was not changed."
         )
     return (
@@ -204,6 +269,45 @@ def _money_amount(value: str | None) -> str:
     if amount == amount.to_integral_value():
         return str(amount.quantize(Decimal("1")))
     return f"{amount.quantize(Decimal('0.01')):.2f}"
+
+
+def _sentences(template: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", template.strip()) if part.strip()]
+
+
+def _is_money_sentence(sentence: str) -> bool:
+    folded = sentence.lower()
+    markers = (
+        "usd",
+        "eur",
+        "rsd",
+        "gross",
+        "withholding",
+        "fee",
+        "net payout",
+        "net is",
+        "advance",
+        "deduction",
+        "bonus",
+        "not approved",
+        "not added",
+        "payout method",
+        "switch to",
+        "current method",
+    )
+    return any(marker in folded for marker in markers)
+
+
+def _requested_payout_method(ticket_text: str, current: str) -> str | None:
+    current_name = (current or "").strip().lower()
+    found = []
+    for method in ("payoneer", "wise", "bank"):
+        if re.search(rf"\b{method}\b", ticket_text or "", flags=re.IGNORECASE):
+            found.append(method)
+    requested = [method for method in found if method != current_name]
+    if len(requested) == 1:
+        return requested[0]
+    return None
 
 
 def _numbers(text: str) -> set[Decimal]:

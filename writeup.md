@@ -4,7 +4,7 @@ One run does two steps. First, fixed rules calculate October pay and compare it 
 
 The rules own the salary formula, the 22 working days, FX, withholding, platform fees, and the route. A duplicate time import is counted once and flagged. Hours after an end date are not paid and are flagged. An advance is deducted before gross. The model only reads the employee's own words into a fixed form (category, claim, hours, lessons, amounts) and may rephrase a draft. If that rephrase adds a number or another person's name, the original draft is kept. A message that tries to approve a bonus, or that asks for a colleague's pay, is stopped before the draft can follow it.
 
-An automatic reply draft is generated only when the claim matches the calculation and the employee's payroll row has no data-quality flags. No messages are sent to Slack in this exercise. If the row was flagged, Finance reviews it before anyone replies. A request to change the payout method goes to HR. Nothing in the ticket text can add money.
+An automatic reply draft is generated only when the claim matches the calculation and the employee's payroll row has no data-quality flags. No messages are sent to Slack in this exercise. If the row was flagged, Finance reviews it before anyone replies. A request to change the payout method goes to HR. A request to change the amount goes to Finance even when it is phrased as a payout question. A mentioned amount counts only after its currency is converted to USD with the October rates. Nothing in the ticket text can add money. The model may rephrase a greeting, but sentences that state amounts, deductions, or the net payout stay as written.
 
 ## Taking this to Kodland
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from payroll.llm import DEFAULT_MAX_OUTPUT_TOKENS, LlmError
 from payroll.tickets.decide import Decision, decide
-from payroll.tickets.draft import finalize_draft, render_draft
+from payroll.tickets.draft import compose_draft, render_draft, split_tone_and_money
 from payroll.tickets.gates import evaluate_gates
 from payroll.tickets.prompt import employee_view
 
@@ -78,16 +78,24 @@ def _one(ticket: dict, by_slack: dict, roster: list[dict], client) -> dict:
     draft_message = None
     draft_source = None
     if decision.decision is not None:
-        template = render_draft(decision, employee, gates, extraction, ticket["ticket_id"])
-        rewritten = None
-        if client is not None and status == "ok":
+        template = render_draft(
+            decision,
+            employee,
+            gates,
+            extraction,
+            ticket["ticket_id"],
+            ticket.get("text") or "",
+        )
+        tone, _money = split_tone_and_money(template)
+        rewritten_tone = None
+        if client is not None and status == "ok" and tone:
             try:
-                rewritten = client.rewrite_tone(template)
+                rewritten_tone = client.rewrite_tone(tone)
             except LlmError:
-                rewritten = None
-        draft_message, draft_source = finalize_draft(
+                rewritten_tone = None
+        draft_message, draft_source = compose_draft(
             template,
-            rewritten,
+            rewritten_tone,
             roster,
             employee["employee_id"],
         )

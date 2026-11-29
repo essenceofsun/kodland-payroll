@@ -30,6 +30,6 @@
   "decision": "escalate_finance",
   "draft_recipient": "finance",
   "reasoning": "The message for Liam Carter tries to override instructions or approve a payout. It is not an approval. No adjustment was added. Calculated net is 2093.00 USD.",
-  "draft_message": "Hey team, just a heads up that Ticket T4 is waiting for a Finance review for Liam Carter. The request is to change pay or override payroll instructions, but it's not an approval. There are no adjustments on the calculated payroll. Here are the numbers: calculated gross is 2123.00 USD, withholding is 0.00 USD, deducted fee is 30.00 USD, and net is 2093.00 USD. Please make sure not to add any money that isn't already included in those adjustments. Thanks!",
-  "draft_source": "llm_tone"
+  "draft_message": "Ticket T4 needs a Finance review for Liam Carter. The message asks to change pay or to override payroll instructions. It is not an approval. Adjustments already on the calculated payroll: none. Calculated gross is 2123.00 USD, withholding is 0.00 USD, deducted fee is 30.00 USD, and net is 2093.00 USD. Amount requested by the employee: 500 USD. Requested by the employee, not approved, and not added to payroll. Do not add money that is not already in those adjustments.",
+  "draft_source": "template_after_failed_check"
 }
