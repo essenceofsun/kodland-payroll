@@ -16,7 +16,7 @@ Python handles testable financial rules. The LLM handles free text. n8n or Make 
 
 3. **Connect the workflow.** n8n or Make can trigger the backend, send drafts to private HR or Finance queues and remind teams about pending tickets. Enable employee replies only after validation. Python controls calculations and routing.
 
-4. **Protect data.** Use role-based access, restricted storage and a secret manager. Send only necessary employee data to an LLM provider approved by Kodland.
+4. **Protect data.** In production, verify incoming Slack events using Slack’s signing secret. Map the verified Slack user ID to one unique, active employee record and enforce row-level access in the backend; unknown or ambiguous identities go to manual review. The LLM receives ticket text only; payroll rows stay in the backend. Send replies containing pay details only through private Slack messages. Use role-based access, restricted payroll storage and a secret manager. Send only the ticket text needed for extraction to an LLM provider approved by Kodland.
 
 5. **Monitor and handle failures.** Keep operational logs (ticket ID, status, route, model and token limit) separate from a restricted audit trail (snapshot, rule version and approvals). Set access and retention rules, an overall LLM budget and alerts. Keep the 400-token response cap. If the LLM is unavailable, calculations continue and tickets needing extraction go to manual review. Raw-text security and privacy checks bypass the LLM.
 
