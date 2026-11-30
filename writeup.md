@@ -1,4 +1,4 @@
-# Payroll automation: prototype and production plan
+I'm# Payroll automation: prototype and production plan
 
 ## How it works
 
@@ -31,6 +31,13 @@ Compare calculations with confirmed closed-period results and resolve mismatches
 3. Where does payroll data come from, and who owns each source?
 4. Which cases need HR or Finance approval?
 5. What would make the first pilot successful?
+
+**Not done within 3 hours**
+
+* Security: checks cover known risky phrases, not all prompt-injection attempts.
+* Logging: add model_called to show when the LLM was skipped.
+* Tests: add a check that blocked tickets skip tone rewriting too.
+* Docs: make the Finance vs HR routing rules clearer.
 
 ## Scope and next steps
 
