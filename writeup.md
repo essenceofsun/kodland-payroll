@@ -38,6 +38,7 @@ Compare calculations with confirmed closed-period results and resolve mismatches
 * Logging: add model_called to show when the LLM was skipped.
 * Tests: add a check that blocked tickets skip tone rewriting too.
 * Docs: make the Finance vs HR routing rules clearer.
+* Improve the terminal output to show where results are saved and how tickets are split by decision.
 
 ## Scope and next steps
 
